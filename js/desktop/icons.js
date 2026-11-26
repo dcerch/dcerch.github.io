@@ -176,6 +176,13 @@ export const ICONS = {
     <path d="M4 26 L9 14 L14 26 Z M22 12 L26 4 L30 12 Z" fill="#1a7a2a" stroke="#0a400a"/>
     <circle cx="17" cy="11" r="2.5" fill="#e8b080" stroke="#000" shape-rendering="geometricPrecision"/><rect x="15" y="13" width="4" height="7" fill="#d82020" stroke="#000"/>
     <path d="M12 23 L22 19 M13 25 L23 21" stroke="#000" stroke-width="1.5"/>`),
+  gridiron: svg(`
+    <rect x="1" y="1" width="30" height="30" fill="#2f8f3a" stroke="#000"/>
+    <path d="M1 9h30M1 17h30M1 25h30" stroke="#e8e8e8"/>
+    <ellipse cx="16" cy="17" rx="10" ry="6" fill="#7a3a12" stroke="#000" transform="rotate(-25 16 17)" shape-rendering="geometricPrecision"/>
+    <path d="M11 19 L21 15" stroke="#fff" stroke-width="1.5"/><path d="M13 16 l1 2 M15 15 l1 2 M17 14 l1 2 M19 13 l1 2" stroke="#fff"/>
+    <rect x="2" y="2" width="13" height="7" fill="#0a0c28"/>
+    <path d="M4 3v5 M7 3h3v1h-3v4h3v-2h-3" stroke="#ffd800" fill="none"/>`),
   calc: svg(`
     <rect x="6" y="2" width="20" height="28" fill="#c0c0c0" stroke="#000"/><rect x="9" y="5" width="14" height="6" fill="#d8f0d0" stroke="#000"/>
     <g fill="#fff" stroke="#000"><rect x="9" y="14" width="4" height="3"/><rect x="14" y="14" width="4" height="3"/><rect x="9" y="19" width="4" height="3"/><rect x="14" y="19" width="4" height="3"/><rect x="9" y="24" width="4" height="3"/><rect x="14" y="24" width="4" height="3"/></g>

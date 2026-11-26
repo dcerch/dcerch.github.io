@@ -45,7 +45,8 @@ WHAT'S ON THIS COMPUTER
                      Name Generator, Lost at Sea, Squeeze Play
                      (cold-press juice recipes) and more
   Toolbox .......... ${TRINKETS.length} tiny web tools (the junk drawer)
-  Games ............ Solitaire, Minesweeper, Space Pinball, DOOM,
+  Games ............ Solitaire, Minesweeper, Space Pinball,
+                     16-Bit Gridiron, DOOM,
                      Commander Keen 4, Arkanoid, Elder Scrolls
                      Arena + Daggerfall, King's Quest, Settlers II,
                      Day of the Tentacle, Yoda Stories, Fable,
@@ -115,10 +116,11 @@ const P = {
   freecell: { title: "FreeCell", icon: "freecell", url: "apps/win95/freecell.html?embed=1", w: 640, h: 480 },
   hearts: { title: "Hearts", icon: "hearts", url: "apps/win95/hearts.html?embed=1", w: 640, h: 520 },
   ski: { title: "SkiDom", icon: "ski", url: "apps/win95/ski.html?embed=1", w: 640, h: 480, desc: "Ski downhill. Don't stop. Something is out there." },
+  gridiron: { title: "16-Bit Gridiron", icon: "gridiron", url: "apps/games/gridiron/index.html?embed=1", w: 860, h: 600, label: "16-Bit Gridiron", desc: "Retro arcade football: player names, a Career mode and a Brutal mode" },
   calc: { title: "Calculator", icon: "calc", url: "apps/win95/calc.html?embed=1", w: 262, h: 236 },
   wordpad: { title: "Document - WordPad", icon: "wordpad", url: "apps/win95/wordpad.html?embed=1", w: 646, h: 462, label: "WordPad" },
   apps: { title: "My Apps", icon: "apps", folder: [], w: 480, h: 300 },
-  games: { title: "Games", icon: "folder", w: 620, h: 440, folder: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "doom", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm", "app-kojima", "app-lostatsea", "app-everybodyisjohn"] },
+  games: { title: "Games", icon: "folder", w: 620, h: 440, folder: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "gridiron", "doom", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm", "app-kojima", "app-lostatsea", "app-everybodyisjohn"] },
   accessories: { title: "Accessories", icon: "folder", folder: ["calc", "notepad", "paint", "wordpad", "iexplore", "inbox", "domonline"], w: 460, h: 260 },
   toolbox: { title: "Toolbox", icon: "toolbox", folder: [], w: 560, h: 380 },
   recycle: { title: "Recycle Bin", icon: "recycle", folder: ["archivedfolder", "oldsite"], w: 400, h: 250 },
@@ -147,7 +149,7 @@ TRINKETS.forEach(t => {
 });
 P.apps.folder.push("toolbox", "navigator", "navigator39");
 
-const DESKTOP = ["mycomputer", "navigator", "navigator39", "linkedin", "about", "iexplore", "inbox", "domonline", "solitaire", "minesweeper", "pinball", "paint", "doom", "app-juicer", "apps", "toolbox", "recycle"];
+const DESKTOP = ["mycomputer", "navigator", "navigator39", "linkedin", "about", "iexplore", "inbox", "domonline", "solitaire", "minesweeper", "pinball", "gridiron", "paint", "doom", "app-juicer", "apps", "toolbox", "recycle"];
 
 // ---------------------------------------------------------------- wallpaper
 const wp = $("#wallpaper");
@@ -560,7 +562,7 @@ const VIEWS = {
       <p><b>Games.</b> Solitaire, FreeCell, Hearts, Minesweeper, SkiDom and Space Pinball are original recreations written for this site. DOOM is the freely-distributable shareware episode running on <a href="https://github.com/jacobenget/doom.wasm" target="_blank" rel="noopener">doom.wasm</a>, and Commander Keen 4 is Apogee's shareware episode running in <a href="https://github.com/caiiiycuk/js-dos" target="_blank" rel="noopener">js-dos</a>. The other classics (Arkanoid, Arena, Daggerfall, King's Quest, The Settlers II, Day of the Tentacle, Yoda Stories, Fable, Lemmings, The Lost Vikings, I Have No Mouth and I Must Scream, Robot Rage, Victor Vector &amp; Yondo) play from the sites that preserve them: the Internet Archive, RetroGames.cc, itch.io and yag.im. Most of the DOS ones can also boot <b>your own copy</b> in this site's DOSBox: choose a zip of the game folder and it stays in your browser, saves and all. On the Run's home is gone, so there's a tribute to it instead.</p>
       <p><b>Getting online.</b> Internet Explorer visits the 1990s web through the Internet Archive's Wayback Machine: pick a year next to the address bar and type any site. dom Online dials in (speakers up), and the Inbox has letters from me. Writing back goes through LinkedIn.</p>
       <p><b>Screen savers and colour schemes</b> are in Display Properties (right-click the desktop, then Properties).</p>
-      <p><b>Run commands:</b> help, navigator, kidspace, notepad, wordpad, calc, paint, iexplore, mail, aol, doom, pinball, solitaire, freecell, hearts, ski, winmine, keen, arkanoid, arena, daggerfall, kq, settlers, dott, yoda, fable, lemmings, vikings, ihnm, robotrage, ontherun, victor, linkedin, juice, dos, about.</p>
+      <p><b>Run commands:</b> help, navigator, kidspace, notepad, wordpad, calc, paint, iexplore, mail, aol, doom, pinball, solitaire, freecell, hearts, ski, gridiron, winmine, keen, arkanoid, arena, daggerfall, kq, settlers, dott, yoda, fable, lemmings, vikings, ihnm, robotrage, ontherun, victor, linkedin, juice, dos, about.</p>
       <p style="color:#555">A fan-made homage. Windows is a trademark of Microsoft; Packard Bell Navigator was made by Ark Interface/Packard Bell. Not affiliated. All artwork here is original.</p></div>`;
   },
   run(win) {
@@ -624,7 +626,7 @@ function download(name, text) {
 }
 
 // ---------------------------------------------------------------- Run command
-const ALIASES = { winmine: "minesweeper", mines: "minesweeper", sol: "solitaire", mspaint: "paint", pbrush: "paint", paintbrush: "paint", cmd: "terminal", command: "terminal", dos: "terminal", explorer: "mycomputer", control: "controlpanel", kidspace: "navigator#kidspace", nav: "navigator", "doom.exe": "doom", pinball: "pinball", about: "about", "about.txt": "about", readme: "about", "readme.txt": "about", nav35: "navigator", "navigator3.5": "navigator", nav39: "navigator39", "navigator3.9": "navigator39", linkedin: "linkedin", calc: "calc", juice: "app-juicer", juicer: "app-juicer", nama: "app-juicer", iexplore: "iexplore", ie: "iexplore", internet: "iexplore", msie: "iexplore", outlook: "inbox", msimn: "inbox", mail: "inbox", inbox: "inbox", email: "inbox", aol: "domonline", online: "domonline", domonline: "domonline", dialup: "domonline", rasphone: "domonline", wordpad: "wordpad", write: "wordpad", freecell: "freecell", hearts: "hearts", mshearts: "hearts", ski: "ski", skifree: "ski", skidom: "ski", calculator: "calc", pmpcalc: "tk-pmpcalc", desk: "controlpanel", "desk.cpl": "controlpanel", ssaver: "controlpanel#ss", screensaver: "controlpanel#ss", accessories: "accessories", games: "games", keen: "keen4", keen4e: "keen4", commanderkeen: "keen4", ontherun: "ontherun", otr: "ontherun", getaway: "ontherun", robotrage: "robotrage", robot: "robotrage", victor: "victorvector", yondo: "victorvector", vector: "victorvector", arkanoid: "arkanoid", arena: "arena", tesarena: "arena", daggerfall: "daggerfall", dagger: "daggerfall", fall: "daggerfall", "dagger.exe": "daggerfall", kq: "kq1", kq1: "kq1", kingsquest: "kq1", "sierra.com": "kq1", settlers: "settlers2", settlers2: "settlers2", s2: "settlers2", dott: "dott", tentacle: "dott", "tentacle.exe": "dott", yoda: "yoda", yodastories: "yoda", fable: "fable", lemmings: "lemmings", "vgalemmi.exe": "lemmings", vikings: "vikings", lostvikings: "vikings", ihnm: "ihnm", nomouth: "ihnm" };
+const ALIASES = { winmine: "minesweeper", mines: "minesweeper", sol: "solitaire", mspaint: "paint", pbrush: "paint", paintbrush: "paint", cmd: "terminal", command: "terminal", dos: "terminal", explorer: "mycomputer", control: "controlpanel", kidspace: "navigator#kidspace", nav: "navigator", "doom.exe": "doom", pinball: "pinball", about: "about", "about.txt": "about", readme: "about", "readme.txt": "about", nav35: "navigator", "navigator3.5": "navigator", nav39: "navigator39", "navigator3.9": "navigator39", linkedin: "linkedin", calc: "calc", juice: "app-juicer", juicer: "app-juicer", nama: "app-juicer", iexplore: "iexplore", ie: "iexplore", internet: "iexplore", msie: "iexplore", outlook: "inbox", msimn: "inbox", mail: "inbox", inbox: "inbox", email: "inbox", aol: "domonline", online: "domonline", domonline: "domonline", dialup: "domonline", rasphone: "domonline", wordpad: "wordpad", write: "wordpad", freecell: "freecell", hearts: "hearts", mshearts: "hearts", ski: "ski", skifree: "ski", skidom: "ski", gridiron: "gridiron", football: "gridiron", "16bit": "gridiron", "16-bit": "gridiron", calculator: "calc", pmpcalc: "tk-pmpcalc", desk: "controlpanel", "desk.cpl": "controlpanel", ssaver: "controlpanel#ss", screensaver: "controlpanel#ss", accessories: "accessories", games: "games", keen: "keen4", keen4e: "keen4", commanderkeen: "keen4", ontherun: "ontherun", otr: "ontherun", getaway: "ontherun", robotrage: "robotrage", robot: "robotrage", victor: "victorvector", yondo: "victorvector", vector: "victorvector", arkanoid: "arkanoid", arena: "arena", tesarena: "arena", daggerfall: "daggerfall", dagger: "daggerfall", fall: "daggerfall", "dagger.exe": "daggerfall", kq: "kq1", kq1: "kq1", kingsquest: "kq1", "sierra.com": "kq1", settlers: "settlers2", settlers2: "settlers2", s2: "settlers2", dott: "dott", tentacle: "dott", "tentacle.exe": "dott", yoda: "yoda", yodastories: "yoda", fable: "fable", lemmings: "lemmings", "vgalemmi.exe": "lemmings", vikings: "vikings", lostvikings: "vikings", ihnm: "ihnm", nomouth: "ihnm" };
 function runCommand(v) {
   const c = v.toLowerCase().replace(/\.exe$/, "");
   if (!c) return;
@@ -652,7 +654,7 @@ const startBtn = $("#startBtn"), startMenu = $("#startMenu");
 const START = [
   { label: "Programs", icon: "apps", sub: [
     { label: "Accessories", icon: "folder", sub: [{ label: "Games", icon: "folder", sub: ["freecell", "hearts", "minesweeper", "solitaire", "ski"] }, "-", "calc", "notepad", "paint", "wordpad", "find"] },
-    { label: "Games", icon: "folder", sub: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "doom", "-", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "-", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm"] },
+    { label: "Games", icon: "folder", sub: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "gridiron", "doom", "-", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "-", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm"] },
     { label: "My Apps", icon: "folder", sub: Object.keys(APPS).map(k => "app-" + k) },
     { label: "Online Services", icon: "folder", sub: ["domonline"] },
     { label: "Packard Bell", icon: "folder", sub: ["navigator", "navigator39"] }, "iexplore", "inbox", "linkedin", "toolbox", "terminal"] },

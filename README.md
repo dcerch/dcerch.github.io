@@ -43,6 +43,7 @@ Double-click around. Drag icons wherever you like or rubber-band a few at once, 
 | 📬 | **Inbox** | An Outlook Express-style mailbox with letters from me (and Aunt Linda's chain letter). Compose copies your note and opens my LinkedIn so you can send it there. |
 | 🃏 | **Solitaire · FreeCell · Hearts** | Klondike with Vegas scoring and the bouncing-cards win; FreeCell with the real Microsoft deal numbers; Hearts with passing, shooting the moon and a score sheet. |
 | ⛷️ | **SkiDom** | Ski downhill, dodge trees, hit the ramps. Keep going past 2,000 m. Something's out there. |
+| 🏈 | **16-Bit Gridiron** | Original retro arcade football, built mobile-first. Pull back to pass, drag to run, juke and stiff-arm. Every player has an editable name shown on the field. Play a **Season**, or start a **Career** as a QB, RB or WR (college, draft day, contracts, Hall of Fame). **Brutal mode** turns hits into earthquakes, catches into turbo boosts and stiff-arms into orbital launches. Run: `gridiron`. |
 | 🧮 | **Calculator · WordPad** | Standard and Scientific calculator; a WordPad with fonts, formatting and a ruler. |
 | 💣 | **Minesweeper** | Beginner, Intermediate, Expert and Custom. Chording, ? marks, Best Times, and a smiley that gets nervous. |
 | 🚀 | **Space Pinball** | An original table in the spirit of *3D Pinball – Space Cadet*. |
@@ -150,7 +151,7 @@ blender -b --factory-startup -P icons.py               # toolbar bitmaps; then: 
 |-- tools/nav3d/              <- Blender scenes that render them
 |-- apps/                     <- win95 games, DOOM, and my full apps
 |   |-- keen4/ · dos/          <- Commander Keen 4 shareware + js-dos (DOSBox) + play.html (run your own copy)
-|   `-- games/                <- arcade.html (title cards + official embeds), getaway.html
+|   `-- games/                <- arcade.html (title cards + official embeds), getaway.html, gridiron/ (16-Bit Gridiron)
 |-- terminal.html             <- the previous green-screen site, preserved
 `-- toolbox.html · apps.html · 404.html
 ```
@@ -177,6 +178,7 @@ python -m http.server 8000      # then open http://localhost:8000
 * **Commander Keen 4:** the unaltered Apogee shareware package (© 1991 id Software), freely distributable under its included LICENSE.DOC, run by [js-dos 6.22](https://github.com/caiiiycuk/js-dos) (**GPL-2.0**, DOSBox). See [`apps/keen4/NOTICE.txt`](apps/keen4/NOTICE.txt) and [`apps/dos/NOTICE.txt`](apps/dos/NOTICE.txt).
 * **Arcade cabinets:** no game files from Arkanoid (Taito), *Arena* / *Daggerfall* (Bethesda), *King's Quest* (Sierra), *The Settlers II* (Blue Byte), *Day of the Tentacle* and *Yoda Stories* (LucasArts), *Fable* (Simbiosis), *Lemmings* (DMA Design / Psygnosis), *The Lost Vikings* (Silicon & Synapse / Blizzard), *I Have No Mouth, and I Must Scream* (Cyberdreams), *Robot Rage* (KonsomeJona) or *Victor Vector & Yondo* (Sanctuary Woods) are in this repo. They load from the Internet Archive, RetroGames.cc, itch.io and yag.im, or from a copy you own via `apps/dos/play.html` (which stays in your browser). **Getaway** is original code and art, a tribute to *On the Run* (Officine Pixel / Miniclip).
 * **Solitaire, Minesweeper, Space Pinball and Paint** are original recreations written for this site.
+* **16-Bit Gridiron** is original code, pixel art, bitmap font and synthesised sound, inspired by *Retro Bowl* (New Star Games). No assets from that game are used.
 * **Other credits:** the *Leviathan* excerpt is Hobbes (1651, public domain). "Khajiit has wares" nods to *Skyrim*.
 <pre align="center">
    /\_/\        /\_/\        /\_/\
