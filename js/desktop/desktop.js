@@ -769,27 +769,80 @@ function collapse() {
 // the Dell wordmark with its tilted E, drawn rather than borrowed
 const DELL_SVG = `<svg class="dell" viewBox="0 0 108 34" aria-label="Dell" role="img"><g font-family="'Arial Black','Arial Bold',Arial,sans-serif" font-weight="900" font-size="32" fill="currentColor">
   <text x="0" y="29">D</text><text x="0" y="0" transform="translate(41 17) rotate(-30) translate(-10.5 11.5)">E</text><text x="58" y="29" letter-spacing="-1">LL</text></g></svg>`;
+// The monitor and the tower share one camera: a perspective view from above and to the left, so the
+// CRT's tapered back, its swivel base, the tower's top and side and the desk all recede to the same point.
+// Only planes parallel to the screen stay rectangular, which keeps the glass (and the zoom) exact.
+function rigScene(W, B, st, tx, tw, th) {
+  const F = 3 * W, Vx = -0.8 * W, Vy = -0.7 * B, yd = B + st;
+  const P = (x, y, z) => { const s = F / (F + z); return [Vx + (x - Vx) * s, Vy + (y - Vy) * s]; };
+  const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  const poly = (a, fill, extra = "") => `<polygon points="${pts(a)}" fill="${fill}" ${extra}/>`;
+  const ell = (cx, y, zc, rx, rz, from = 0, to = Math.PI * 2, n = 40) => Array.from({ length: n + 1 }, (_, i) => { const a = from + (to - from) * i / n; return P(cx + rx * Math.cos(a), y, zc - rz * Math.sin(a)); });
+  const D = 0.92 * W, d1 = 0.1 * W, Dt = th * 0.95;
+  const bell = { f: [0.03 * W, 0.97 * W, 0.03 * B, 0.93 * B], b: [0.11 * W, 0.89 * W, 0.1 * B, 0.76 * B] };
+  const bf = bell.f, bb = bell.b;
+  const zF = -0.28 * W, far = 40 * W;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let vents = "";
+  for (let i = 0; i < 9; i++) {
+    const t = 0.38 + i * 0.065, z = lerp(d1, D, t), y = lerp(bf[2], bb[2], t), x0 = lerp(bf[0], bb[0], t), x1 = lerp(bf[1], bb[1], t);
+    const a = P(lerp(x0, x1, 0.2), y, z), b = P(lerp(x0, x1, 0.8), y, z);
+    vents += `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#9d937a" stroke-width="${Math.max(1, W * 0.004).toFixed(1)}" stroke-linecap="round"/>`;
+  }
+  const cx = W / 2, zc = 0.3 * D, rx = 0.29 * W, rz = 0.22 * D, tb = st * 0.42;
+  const svg = `<svg class="rig" aria-hidden="true" style="overflow:visible">
+    <defs>
+      <linearGradient id="rgDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2717"/><stop offset=".55" stop-color="#5a3c22"/><stop offset="1" stop-color="#6e4a2a"/></linearGradient>
+      <linearGradient id="rgLip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5532"/><stop offset=".08" stop-color="#3a2614"/><stop offset="1" stop-color="#1a1008"/></linearGradient>
+      <linearGradient id="rgSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a99f86"/><stop offset="1" stop-color="#c8bfa7"/></linearGradient>
+      <linearGradient id="rgBell" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#958b72"/><stop offset="1" stop-color="#b8ae95"/></linearGradient>
+      <linearGradient id="rgTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd5bf"/><stop offset="1" stop-color="#ece6d5"/></linearGradient>
+      <filter id="rgBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${(W * 0.025).toFixed(1)}"/></filter>
+    </defs>
+    ${poly([P(-far, yd, zF), P(far, yd, zF), P(far, yd, 1.25 * W), P(-far, yd, 1.25 * W)], "url(#rgDesk)")}
+    ${poly([P(-far, yd, zF), P(far, yd, zF), [P(far, yd, zF)[0], 9999], [P(-far, yd, zF)[0], 9999]], "url(#rgLip)")}
+    ${poly([P(-0.02 * W, yd, D * 0.1), P(1.08 * W, yd, D * 0.1), P(0.9 * W, yd, D * 0.95), P(0.15 * W, yd, D * 0.95)], "rgba(0,0,0,.5)", 'filter="url(#rgBlur)"')}
+    ${poly([P(tx - tw * 0.1, yd, 0), P(tx + tw * 1.15, yd, 0), P(tx + tw * 1.1, yd, Dt), P(tx - tw * 0.05, yd, Dt)], "rgba(0,0,0,.5)", 'filter="url(#rgBlur)"')}
+    ${poly([P(tx, yd - th, 0), P(tx + tw, yd - th, 0), P(tx + tw, yd - th, Dt), P(tx, yd - th, Dt)], "url(#rgTop)")}
+    ${poly([P(tx, yd - th, 0), P(tx, yd - th, Dt), P(tx, yd, Dt), P(tx, yd, 0)], "url(#rgSide)")}
+    ${poly([...ell(cx, yd, zc, rx, rz, 0, Math.PI), ...ell(cx, yd - tb, zc, rx, rz, Math.PI, 0)], "#b3a990")}
+    ${poly(ell(cx, yd - tb, zc, rx, rz), "url(#rgTop)")}
+    ${poly([P(0.41 * W, B, 0.14 * D), P(0.41 * W, B, 0.4 * D), P(0.41 * W, yd - tb, 0.4 * D), P(0.41 * W, yd - tb, 0.2 * D)], "#a99f86")}
+    ${poly([P(0.41 * W, B, 0.14 * D), P(0.59 * W, B, 0.14 * D), P(0.59 * W, yd - tb, 0.2 * D), P(0.41 * W, yd - tb, 0.2 * D)], "#c2b9a0")}
+    ${poly([P(bf[0], bf[2], d1), P(bf[1], bf[2], d1), P(bb[1], bb[2], D), P(bb[0], bb[2], D)], "url(#rgTop)")}
+    ${poly([P(bf[0], bf[2], d1), P(bb[0], bb[2], D), P(bb[0], bb[3], D), P(bf[0], bf[3], d1)], "url(#rgBell)")}
+    ${vents}
+    <polyline points="${pts([P(bf[0], bf[3], d1), P(bf[0], bf[2], d1), P(bf[1], bf[2], d1)])}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/>
+    ${poly([P(0, 0, 0), P(W, 0, 0), P(W, 0, d1), P(0, 0, d1)], "#ebe5d4")}
+    ${poly([P(0, 0, 0), P(0, 0, d1), P(0, B, d1), P(0, B, 0)], "url(#rgSide)")}
+  </svg>`;
+  const keys = [P(bb[0], bb[2], D), P(bb[1], bb[2], D), P(0, 0, d1), P(tx, yd - th, Dt), P(tx + tw, yd - th, Dt), P(tx + tw, yd, 0), P(0, B, d1), P(cx - rx, yd, zc)];
+  const box = { x0: Math.min(...keys.map(p => p[0])), x1: Math.max(...keys.map(p => p[0])), y0: Math.min(...keys.map(p => p[1])), y1: yd, desk: P(0, yd, zF)[1] };
+  return { svg, box };
+}
 function showMonitor(instant) {
   const old = $("#crt"); if (old) old.remove();
   const vw = window.innerWidth, vh = window.innerHeight;
   const bz = Math.round(Math.max(10, Math.min(vw, vh) * 0.035)), chin = Math.round(Math.max(30, Math.min(vh * 0.075, vw * 0.11)));
-  // shrink the monitor until it and the Dimension tower beside it both fit on the desk
-  let k = 0.7, gw, gh, mw, mh, th, tw, gap;
-  for (; k > 0.25; k -= 0.01) {
+  // shrink the monitor until the whole scene (monitor, its depth, the tower) fits above the desk edge
+  let k = 0.66, gw, gh, mw, mh, th, tw, gap, st, scene;
+  for (; k > 0.2; k -= 0.01) {
     gw = Math.round(vw * k); gh = Math.round(vh * k);
-    mw = gw + bz * 2; mh = gh + bz * 2 + chin;
-    tw = Math.round(Math.min(mh * 1.04 * 0.42, mw * 0.5)); th = Math.round(Math.min(mh * 1.04, tw * 2.6)); gap = Math.round(Math.max(10, mw * 0.06));
-    if (mw + gap + tw * 1.12 <= vw * 0.95 && Math.max(mh, th) <= vh * 0.88) break;
+    mw = gw + bz * 2; mh = gh + bz * 2 + chin; st = Math.round(mh * 0.09);
+    th = Math.round((mh + st) * 1.02); tw = Math.round(Math.min(th * 0.44, mw * 0.55)); gap = Math.round(mw * 0.07);
+    scene = rigScene(mw, mh, st, mw + gap, tw, th);
+    const b = scene.box;
+    if (b.x1 - b.x0 <= vw * 0.94 && b.desk - b.y0 <= vh * 0.93) break;
   }
-  const s = vw / gw, rig = mw + gap + tw;
-  // both stand on the desk top, which is the strip along the bottom of the screen
-  const left = Math.round((vw - rig) / 2 + tw * 0.06), top = Math.round(vh * 0.935 - mh);
+  const s = vw / gw, b = scene.box;
+  const left = Math.round((vw - (b.x1 - b.x0)) / 2 - b.x0);
+  const top = Math.round(vh * 0.97 - b.desk);
   const el = h(`<div id="crt" role="dialog" aria-label="The computer is off">
     <div class="tube" style="left:${left}px;top:${top}px;--bz:${bz}px;--chin:${chin}px">
+      ${scene.svg}
       <div class="shell"><div class="glass" style="width:${gw}px;height:${gh}px">${instant ? "" : `<div class="dot"></div>`}</div></div>
-      <div class="chin"><span class="badge">${DELL_SVG}</span><span class="vents"></span><i class="led" title="Standby"></i><button class="power" aria-label="Monitor power" title="Power">${POWER_SVG}</button></div>
-      <div class="tower" style="left:${mw + gap}px;width:${tw}px;height:${th}px;--tw:${tw}px">
-        <i class="side"></i>
+      <div class="chin"><span class="badge">${DELL_SVG}</span><span class="vents"></span><span class="knobs"><i></i><i></i><i></i><i></i></span><i class="led" title="Standby"></i><button class="power" aria-label="Monitor power" title="Power">${POWER_SVG}</button></div>
+      <div class="tower" style="left:${mw + gap}px;top:${mh + st - th}px;width:${tw}px;height:${th}px;--tw:${tw}px">
         <div class="bay cd"><i class="tray"></i><i class="eject"></i><i class="cdled"></i></div>
         <div class="bay blank"></div>
         <div class="fdd"><i class="slot"></i><i class="fbtn"></i></div>

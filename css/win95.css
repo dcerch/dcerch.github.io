@@ -196,28 +196,35 @@ html.crt-boot body::after { animation: crtOnFlash .7s ease-out forwards; }
 @keyframes crtOnFlash { 0%, 30% { opacity: 1; } 100% { opacity: 0; } }
 
 #crt { position: fixed; inset: 0; z-index: 2147483646; visibility: visible; overflow: hidden; cursor: default;
-  background: radial-gradient(ellipse at 50% 30%, #2a2622 0%, #12100e 60%, #080706 100%); }
-#crt::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: linear-gradient(#3a2a1c, #22180f); box-shadow: 0 -2px 0 #4a3624; }
+  background: radial-gradient(ellipse at 35% 25%, #2e2a25 0%, #161411 55%, #0a0908 100%); }
+/* desk, shadows, the CRT's tapered back, its swivel base and the tower's top and side (drawn by rigScene) */
+#crt .rig { position: absolute; left: 0; top: 0; width: 1px; height: 1px; z-index: 0; }
 #crt .tube { position: absolute; z-index: 1; transform-origin: 0 0; will-change: transform; }
 #crt .tube.zoom { transition: transform 1.5s cubic-bezier(.45, 0, .2, 1); }
-#crt .shell { position: relative; padding: var(--bz); border-radius: calc(var(--bz) * .7) calc(var(--bz) * .7) 0 0;
-  background: linear-gradient(170deg, #ece5d2, #d8cfb8 55%, #c9bfa6);
-  box-shadow: inset 2px 2px 0 rgba(255,255,255,.7), inset -2px -2px 0 rgba(0,0,0,.18), 0 30px 80px rgba(0,0,0,.65); }
-#crt .glass { position: relative; overflow: hidden; border-radius: 3% / 4%; background: radial-gradient(ellipse at 50% 50%, #1b201c 0%, #0b0e0c 70%, #050605 100%);
-  box-shadow: 0 0 0 3px #9d947e, 0 0 0 5px #bdb49c, inset 0 0 calc(var(--bz) * 1.4) rgba(0,0,0,.95); }
-#crt .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 70% 45% at 30% 18%, rgba(255,255,255,.09), transparent 70%), linear-gradient(160deg, rgba(255,255,255,.05), transparent 40%); }
+/* the monitor's front: putty bezel, a sloped recess around the tube, and the curved glass */
+#crt .shell { position: relative; z-index: 1; padding: var(--bz); border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, #e2dbc7, #d9d1bb 60%, #d2c9b2);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.75), inset -1px 0 0 rgba(0,0,0,.12); }
+#crt .shell::before { content: ""; position: absolute; inset: calc(var(--bz) * .42); border-radius: calc(var(--bz) * .55);
+  background: linear-gradient(180deg, #9c927a 0%, #b7ae96 22%, #cdc4ac 70%, #e6dfcc 100%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.12), inset 0 1px 2px rgba(0,0,0,.25); }
+#crt .glass { position: relative; overflow: hidden; border-radius: 4% / 5.5%; background: radial-gradient(ellipse at 50% 46%, #252b27 0%, #141815 55%, #070807 100%);
+  box-shadow: 0 0 0 2px #2a2723, inset 0 0 calc(var(--bz) * 1.6) rgba(0,0,0,.95), inset 0 0 calc(var(--bz) * .4) rgba(0,0,0,.9); }
+#crt .glass::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse 60% 38% at 28% 16%, rgba(255,255,255,.13), transparent 70%), radial-gradient(ellipse 120% 90% at 50% 50%, transparent 60%, rgba(255,255,255,.04) 80%, transparent 95%), linear-gradient(160deg, rgba(255,255,255,.06), transparent 35%); }
 #crt .dot { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
   background: radial-gradient(circle, #fff 0%, rgba(200,230,255,.8) 35%, rgba(120,170,255,0) 70%); animation: crtDot 1.6s ease-out forwards; }
 @keyframes crtDot { 0% { opacity: 1; transform: scale(1.4); } 25% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(.4); } }
 #crt .glass.on::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: #fff; box-shadow: 0 0 18px 6px rgba(190,220,255,.8);
   animation: crtGlassOn .55s cubic-bezier(.3, .6, .3, 1) forwards; }
 @keyframes crtGlassOn { 0% { transform: scaleX(0); } 45% { transform: scaleX(1); height: 2px; margin-top: -1px; opacity: 1; } 100% { transform: scaleX(1); top: 0; height: 100%; margin-top: 0; opacity: .9; } }
-#crt .chin { display: flex; align-items: center; gap: calc(var(--bz) * .6); height: var(--chin); padding: 0 calc(var(--bz) * 1.2); border-radius: 0 0 calc(var(--bz) * .5) calc(var(--bz) * .5);
-  background: linear-gradient(#d4cbb3, #c2b89e); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.18), 0 30px 80px rgba(0,0,0,.65); }
+#crt .chin { position: relative; z-index: 1; display: flex; align-items: center; gap: calc(var(--bz) * .6); height: var(--chin); padding: 0 calc(var(--bz) * 1.1); border-radius: 0 0 3px 3px;
+  background: linear-gradient(#d2c9b2, #c9c0a7 70%, #bdb399); box-shadow: inset 0 1px 0 rgba(0,0,0,.14), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.16); }
+#crt .knobs { display: flex; gap: calc(var(--chin) * .12); }
+#crt .knobs i { width: calc(var(--chin) * .26); height: calc(var(--chin) * .12); border-radius: 99px; background: linear-gradient(#e2dac6, #bcb298); box-shadow: 0 1px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.6); }
 #crt .badge { display: flex; align-items: center; color: #3b3a44; filter: drop-shadow(1px 1px 0 rgba(255,255,255,.55)); }
 #crt .dell { height: calc(var(--chin) * .34); width: auto; overflow: visible; }
-#crt .vents { flex: 1; height: calc(var(--chin) * .22); background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 7px); opacity: .7; }
+#crt .vents { flex: 1; }
 #crt .led { width: calc(var(--chin) * .13); height: calc(var(--chin) * .13); border-radius: 50%; background: #ffae00; box-shadow: 0 0 8px 2px rgba(255,170,0,.6); animation: crtLed 2.4s ease-in-out infinite; }
 #crt .led.green { background: #5f5; box-shadow: 0 0 10px 3px rgba(80,255,80,.7); animation: none; }
 @keyframes crtLed { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
@@ -227,13 +234,11 @@ html.crt-boot body::after { animation: crtOnFlash .7s ease-out forwards; }
 #crt .power:hover { filter: brightness(1.06); }
 #crt .power:focus-visible { outline: 2px dotted #1a4f9a; outline-offset: 3px; }
 #crt .power.down { transform: translateY(2px); box-shadow: 0 0 0 #8a8270, 0 1px 2px rgba(0,0,0,.35), inset 0 2px 4px rgba(0,0,0,.3); }
-/* the Dell Dimension mini-tower beside the monitor (its left side shows, since it sits right of centre) */
-#crt .tower { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--tw) * .045);
-  padding: calc(var(--tw) * .09) calc(var(--tw) * .09) calc(var(--tw) * .06); border-radius: calc(var(--tw) * .05) calc(var(--tw) * .05) 2px 2px;
-  background: linear-gradient(90deg, #d6cdb5, #e9e2cf 18%, #e2dac5 80%, #cfc5ab);
-  box-shadow: inset 2px 2px 0 rgba(255,255,255,.65), inset -2px -2px 0 rgba(0,0,0,.16), 0 30px 80px rgba(0,0,0,.6); }
-#crt .tower .side { position: absolute; top: 0; bottom: 0; right: 100%; width: calc(var(--tw) * .12); background: linear-gradient(90deg, #8f8670, #b3a98f);
-  clip-path: polygon(0 2.5%, 100% 0, 100% 100%, 0 98.5%); }
+/* the Dell Dimension mini-tower: its front face (top and left side are in the rig drawing) */
+#crt .tower { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--tw) * .045);
+  padding: calc(var(--tw) * .1) calc(var(--tw) * .1) calc(var(--tw) * .07); border-radius: 2px;
+  background: linear-gradient(180deg, #ddd5c0, #d6ceb8 55%, #cbc2aa);
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,.7), inset 0 0 0 calc(var(--tw) * .035) rgba(0,0,0,.035), inset 0 -2px 0 rgba(0,0,0,.18); }
 #crt .tower .bay { position: relative; height: calc(var(--tw) * .2); border-radius: 2px; background: linear-gradient(#ddd5bf, #cfc6ad);
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 1px 1px 0 rgba(255,255,255,.6); }
 #crt .tower .bay.cd .tray { position: absolute; left: 7%; right: 30%; top: 38%; height: 9%; background: #2c2a26; border-radius: 1px; }
