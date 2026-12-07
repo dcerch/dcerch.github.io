@@ -1,4 +1,4 @@
-/* Shared look for the dom 95 accessory apps (IE, dom Online, Inbox). Original styling, no Microsoft assets. */
+/* Shared look for the dom 95 accessory apps (IE, America Online, Inbox). Original styling, no Microsoft assets. */
 :root { --face: #c0c0c0; --font: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, "Segoe UI", Geneva, sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

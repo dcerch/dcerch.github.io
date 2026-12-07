@@ -215,8 +215,8 @@ html.crt-boot body::after { animation: crtOnFlash .7s ease-out forwards; }
 @keyframes crtGlassOn { 0% { transform: scaleX(0); } 45% { transform: scaleX(1); height: 2px; margin-top: -1px; opacity: 1; } 100% { transform: scaleX(1); top: 0; height: 100%; margin-top: 0; opacity: .9; } }
 #crt .chin { display: flex; align-items: center; gap: calc(var(--bz) * .6); height: var(--chin); padding: 0 calc(var(--bz) * 1.2); border-radius: 0 0 calc(var(--bz) * .5) calc(var(--bz) * .5);
   background: linear-gradient(#d4cbb3, #c2b89e); box-shadow: inset 0 2px 0 rgba(255,255,255,.5), inset 0 -3px 0 rgba(0,0,0,.18), 0 30px 80px rgba(0,0,0,.65); }
-#crt .badge { font: bold calc(var(--chin) * .3) Arial, sans-serif; color: #6a6252; letter-spacing: 1px; text-shadow: 1px 1px 0 rgba(255,255,255,.6); }
-#crt .badge b { color: #1a4f9a; font-style: italic; }
+#crt .badge { display: flex; align-items: center; color: #3b3a44; filter: drop-shadow(1px 1px 0 rgba(255,255,255,.55)); }
+#crt .dell { height: calc(var(--chin) * .34); width: auto; overflow: visible; }
 #crt .vents { flex: 1; height: calc(var(--chin) * .22); background: repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 7px); opacity: .7; }
 #crt .led { width: calc(var(--chin) * .13); height: calc(var(--chin) * .13); border-radius: 50%; background: #ffae00; box-shadow: 0 0 8px 2px rgba(255,170,0,.6); animation: crtLed 2.4s ease-in-out infinite; }
 #crt .led.green { background: #5f5; box-shadow: 0 0 10px 3px rgba(80,255,80,.7); animation: none; }
@@ -227,8 +227,34 @@ html.crt-boot body::after { animation: crtOnFlash .7s ease-out forwards; }
 #crt .power:hover { filter: brightness(1.06); }
 #crt .power:focus-visible { outline: 2px dotted #1a4f9a; outline-offset: 3px; }
 #crt .power.down { transform: translateY(2px); box-shadow: 0 0 0 #8a8270, 0 1px 2px rgba(0,0,0,.35), inset 0 2px 4px rgba(0,0,0,.3); }
-#crt .hint { position: absolute; z-index: 2; left: 0; right: 0; bottom: 2.4%; margin: 0; text-align: center; color: #b8ab90; font: 13px/1 var(--font); letter-spacing: 1px; opacity: 0; transition: opacity .8s .4s; }
-#crt.ready .hint { opacity: .85; }
+/* the Dell Dimension mini-tower beside the monitor (its left side shows, since it sits right of centre) */
+#crt .tower { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: stretch; gap: calc(var(--tw) * .045);
+  padding: calc(var(--tw) * .09) calc(var(--tw) * .09) calc(var(--tw) * .06); border-radius: calc(var(--tw) * .05) calc(var(--tw) * .05) 2px 2px;
+  background: linear-gradient(90deg, #d6cdb5, #e9e2cf 18%, #e2dac5 80%, #cfc5ab);
+  box-shadow: inset 2px 2px 0 rgba(255,255,255,.65), inset -2px -2px 0 rgba(0,0,0,.16), 0 30px 80px rgba(0,0,0,.6); }
+#crt .tower .side { position: absolute; top: 0; bottom: 0; right: 100%; width: calc(var(--tw) * .12); background: linear-gradient(90deg, #8f8670, #b3a98f);
+  clip-path: polygon(0 2.5%, 100% 0, 100% 100%, 0 98.5%); }
+#crt .tower .bay { position: relative; height: calc(var(--tw) * .2); border-radius: 2px; background: linear-gradient(#ddd5bf, #cfc6ad);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,.22), inset 1px 1px 0 rgba(255,255,255,.6); }
+#crt .tower .bay.cd .tray { position: absolute; left: 7%; right: 30%; top: 38%; height: 9%; background: #2c2a26; border-radius: 1px; }
+#crt .tower .bay.cd .eject { position: absolute; right: 9%; top: 58%; width: 13%; height: 18%; border-radius: 2px; background: #bdb399; box-shadow: 0 1px 0 rgba(0,0,0,.35); }
+#crt .tower .bay.cd .cdled { position: absolute; right: 27%; top: 64%; width: 3%; aspect-ratio: 1; border-radius: 50%; background: #3a3; opacity: .35; }
+#crt .tower .fdd { position: relative; height: calc(var(--tw) * .13); margin: 0 18%; border-radius: 2px; background: linear-gradient(#d8cfb8, #cbc1a7); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+#crt .tower .fdd .slot { position: absolute; left: 10%; right: 10%; top: 35%; height: 14%; background: #24221f; border-radius: 1px; }
+#crt .tower .fdd .fbtn { position: absolute; right: 12%; bottom: 14%; width: 16%; height: 22%; background: #bdb399; border-radius: 1px; }
+#crt .tower .plate { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: auto; color: #33323c; }
+#crt .tower .plate .dell { width: 52%; height: auto; filter: drop-shadow(1px 1px 0 rgba(255,255,255,.5)); }
+#crt .tower .plate span { font: bold calc(var(--tw) * .055) Arial, sans-serif; letter-spacing: .25em; color: #7a7260; }
+#crt .tower .ctl { display: flex; align-items: center; justify-content: center; gap: calc(var(--tw) * .08); margin: calc(var(--tw) * .05) 0; }
+#crt .tower .power { width: calc(var(--tw) * .2); height: calc(var(--tw) * .2); }
+#crt .tower .lights { display: flex; flex-direction: column; gap: calc(var(--tw) * .035); }
+#crt .tower .lights i { display: block; width: calc(var(--tw) * .05); height: calc(var(--tw) * .05); border-radius: 50%; background: #5a5446; box-shadow: inset 0 1px 1px rgba(0,0,0,.5); }
+#crt .tower .grille { display: block; height: calc(var(--tw) * .3); margin-top: auto; border-radius: 2px;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 2px, transparent 2px 6px); opacity: .7; }
+#crt .tower.on .pled { background: #5f5; box-shadow: 0 0 8px 2px rgba(80,255,80,.7); }
+#crt .tower.on .hdd { animation: hddBlink .16s steps(2) infinite; }
+#crt .tower.on .cdled { opacity: 1; background: #5f5; }
+@keyframes hddBlink { 50% { background: #ffae00; box-shadow: 0 0 6px 1px rgba(255,170,0,.8); } }
 @media (prefers-reduced-motion: reduce) {
   body.crt-off { animation-duration: .01s; } html.crt-boot body { animation: none; } html.crt-boot body::after { animation-duration: .2s; }
   #crt .tube.zoom { transition-duration: .01s; }

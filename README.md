@@ -39,10 +39,10 @@ Double-click around. Drag icons wherever you like or rubber-band a few at once, 
 |---|---|---|
 | 🏠 | **Navigator 3.5** · **Navigator 3.9** | Two 2D homages to *Packard Bell Navigator*, the house-shaped shell our family PC booted into. See below. |
 | 🌐 | **Internet Explorer** | Browses the 1990s web through the Internet Archive's Wayback Machine. Favorites go from Yahoo! (1996) to YouTube (2005), and a year picker sends any address you type back in time. A dial-up dialog connects you first. |
-| 📞 | **dom Online** | A parody of 90s online services: sign on, hear the 28.8k modem handshake (synthesised live), then the Welcome screen, Buddy List, keywords and a Lobby chat room full of 1996. |
+| 📞 | **America Online** | A tribute to 90s AOL: sign on, hear the 28.8k modem handshake (synthesised live), then the Welcome screen, Buddy List, keywords and a Lobby chat room full of 1996. |
 | 📬 | **Inbox** | An Outlook Express-style mailbox with letters from me (and Aunt Linda's chain letter). Compose copies your note and opens my LinkedIn so you can send it there. |
 | 🃏 | **Solitaire · FreeCell · Hearts** | Klondike with Vegas scoring and the bouncing-cards win; FreeCell with the real Microsoft deal numbers; Hearts with passing, shooting the moon and a score sheet. |
-| ⛷️ | **SkiDom** | Ski downhill, dodge trees, hit the ramps. Keep going past 2,000 m. Something's out there. |
+| ⛷️ | **SkiFree** | Ski downhill, dodge trees, hit the ramps. Keep going past 2,000 m. Something's out there. |
 | 🏈 | **16-Bit Gridiron** | Original retro arcade football, built mobile-first. Pull back to pass, drag to run, juke and stiff-arm. Every player has an editable name shown on the field. Play a **Season**, or start a **Career** as a QB, RB or WR (college, draft day, contracts, Hall of Fame). **Brutal mode** turns hits into earthquakes, catches into turbo boosts and stiff-arms into orbital launches. Run: `gridiron`. |
 | 🧮 | **Calculator · WordPad** | Standard and Scientific calculator; a WordPad with fonts, formatting and a ruler. |
 | 💣 | **Minesweeper** | Beginner, Intermediate, Expert and Custom. Chording, ? marks, Best Times, and a smiley that gets nervous. |
@@ -61,7 +61,7 @@ Double-click around. Drag icons wherever you like or rubber-band a few at once, 
 
 ![The desktop](docs/img/desktop.jpg)
 
-> **Try:** Start ▸ Run… and type `kidspace`, `nav39`, `iexplore`, `aol`, `calc`, `winmine`, `pbrush`, `dos` or `help`. Shut Down… works too: the tube collapses to a white line like an old CRT, and the monitor's power button brings it back.
+> **Try:** Start ▸ Run… and type `kidspace`, `nav39`, `iexplore`, `aol`, `calc`, `winmine`, `pbrush`, `dos` or `help`. Shut Down… works too: the tube collapses to a white line like an old CRT, then pulls back to a beige Dell monitor beside its Dimension tower. Either power button brings it back.
 
 ---
 

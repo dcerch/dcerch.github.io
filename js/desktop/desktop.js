@@ -111,17 +111,20 @@ const P = {
   vikings: { title: "The Lost Vikings", icon: "vikings", url: "apps/games/arcade.html?g=vikings", w: 820, h: 600, label: "Lost Vikings", desc: "Blizzard / Interplay, 1993, via the Internet Archive, or your own copy in DOSBox" },
   ihnm: { title: "I Have No Mouth, and I Must Scream", icon: "ihnm", url: "apps/games/arcade.html?g=ihnm", w: 820, h: 600, label: "I Have No Mouth", desc: "Cyberdreams, 1995, via the Internet Archive, or your own copy in DOSBox" },
   iexplore: { title: "dom 95 Start Page - Internet Explorer", icon: "iexplore", url: "apps/win95/iexplore.html?embed=1", w: 820, h: 600, label: "Internet Explorer", desc: "Browse the 1990s web through the Internet Archive's Wayback Machine" },
-  domonline: { title: "dom Online", icon: "domonline", url: "apps/win95/domonline.html?embed=1", w: 780, h: 560, label: "dom Online", desc: "Dial in to dom Online (a parody of 90s online services). Speakers up." },
+  domonline: { title: "America Online", icon: "domonline", url: "apps/win95/domonline.html?embed=1", w: 780, h: 560, label: "America Online", desc: "Dial in to America Online, 1996-style. Speakers up." },
   inbox: { title: "Inbox - Outlook Express", icon: "inbox", url: "apps/win95/inbox.html?embed=1", w: 760, h: 540, label: "Inbox", desc: "Letters from Dom. Write back through LinkedIn." },
   freecell: { title: "FreeCell", icon: "freecell", url: "apps/win95/freecell.html?embed=1", w: 640, h: 480 },
   hearts: { title: "Hearts", icon: "hearts", url: "apps/win95/hearts.html?embed=1", w: 640, h: 520 },
-  ski: { title: "SkiDom", icon: "ski", url: "apps/win95/ski.html?embed=1", w: 640, h: 480, desc: "Ski downhill. Don't stop. Something is out there." },
+  ski: { title: "SkiFree", icon: "ski", url: "apps/win95/ski.html?embed=1", w: 640, h: 480, desc: "Ski downhill. Don't stop. Something is out there." },
   gridiron: { title: "16-Bit Gridiron", icon: "gridiron", url: "apps/games/gridiron/index.html?embed=1", w: 860, h: 600, label: "16-Bit Gridiron", desc: "Retro arcade football: player names, a Career mode and a Brutal mode" },
   calc: { title: "Calculator", icon: "calc", url: "apps/win95/calc.html?embed=1", w: 262, h: 236 },
   wordpad: { title: "Document - WordPad", icon: "wordpad", url: "apps/win95/wordpad.html?embed=1", w: 646, h: 462, label: "WordPad" },
   apps: { title: "My Apps", icon: "apps", folder: [], w: 480, h: 300 },
-  games: { title: "Games", icon: "folder", w: 620, h: 440, folder: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "gridiron", "doom", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm", "app-kojima", "app-lostatsea", "app-everybodyisjohn"] },
-  accessories: { title: "Accessories", icon: "folder", folder: ["calc", "notepad", "paint", "wordpad", "iexplore", "inbox", "domonline"], w: 460, h: 260 },
+  games: { title: "Games", icon: "folder", w: 420, h: 240, folder: ["gamesbuilt", "gamesemu"] },
+  gamesbuilt: { title: "Built for dom 95", icon: "folder", w: 560, h: 340, folder: ["gridiron", "ontherun", "doom", "app-kojima", "app-lostatsea", "app-everybodyisjohn"], desc: "Games written for this site, in this repo's code" },
+  gamesemu: { title: "Emulated & Classic", icon: "folder", w: 620, h: 420, folder: ["keen4", "arkanoid", "arena", "daggerfall", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm", "robotrage", "victorvector"], desc: "The originals, running in DOSBox or played from the sites that preserve them" },
+  accgames: { title: "Games", icon: "folder", w: 460, h: 260, folder: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski"], desc: "The games that came with Windows" },
+  accessories: { title: "Accessories", icon: "folder", folder: ["accgames", "calc", "notepad", "paint", "wordpad", "iexplore", "inbox", "domonline"], w: 460, h: 260 },
   toolbox: { title: "Toolbox", icon: "toolbox", folder: [], w: 560, h: 380 },
   recycle: { title: "Recycle Bin", icon: "recycle", folder: ["archivedfolder", "oldsite"], w: 400, h: 250 },
   archivedfolder: { title: "Archived", icon: "folder", folder: [], w: 420, h: 250, desc: "Apps I've retired. Each one left a note." },
@@ -559,8 +562,8 @@ const VIEWS = {
       <p><b>Getting around.</b> Double-click a desktop icon to open it (tap on phones). Drag windows by their title bars; resize from the bottom-right corner. Use the taskbar to switch between windows.</p>
       <p><b>The Start menu</b> has everything: Programs, Documents, Settings, Run… and Shut Down.</p>
       <p><b>Navigator 3.5 and 3.9</b> are 2D homages to Packard Bell Navigator, the house-shaped shell that came on 1990s family PCs. Every room holds some of my projects. Point at things to see what they are; click to use them; the red "i" InfoGuide explains anything. KidSpace is in there too.</p>
-      <p><b>Games.</b> Solitaire, FreeCell, Hearts, Minesweeper, SkiDom and Space Pinball are original recreations written for this site. DOOM is the freely-distributable shareware episode running on <a href="https://github.com/jacobenget/doom.wasm" target="_blank" rel="noopener">doom.wasm</a>, and Commander Keen 4 is Apogee's shareware episode running in <a href="https://github.com/caiiiycuk/js-dos" target="_blank" rel="noopener">js-dos</a>. The other classics (Arkanoid, Arena, Daggerfall, King's Quest, The Settlers II, Day of the Tentacle, Yoda Stories, Fable, Lemmings, The Lost Vikings, I Have No Mouth and I Must Scream, Robot Rage, Victor Vector &amp; Yondo) play from the sites that preserve them: the Internet Archive, RetroGames.cc, itch.io and yag.im. Most of the DOS ones can also boot <b>your own copy</b> in this site's DOSBox: choose a zip of the game folder and it stays in your browser, saves and all. On the Run's home is gone, so there's a tribute to it instead.</p>
-      <p><b>Getting online.</b> Internet Explorer visits the 1990s web through the Internet Archive's Wayback Machine: pick a year next to the address bar and type any site. dom Online dials in (speakers up), and the Inbox has letters from me. Writing back goes through LinkedIn.</p>
+      <p><b>Games.</b> Solitaire, FreeCell, Hearts, Minesweeper, SkiFree and Space Pinball are original recreations written for this site. DOOM is the freely-distributable shareware episode running on <a href="https://github.com/jacobenget/doom.wasm" target="_blank" rel="noopener">doom.wasm</a>, and Commander Keen 4 is Apogee's shareware episode running in <a href="https://github.com/caiiiycuk/js-dos" target="_blank" rel="noopener">js-dos</a>. The other classics (Arkanoid, Arena, Daggerfall, King's Quest, The Settlers II, Day of the Tentacle, Yoda Stories, Fable, Lemmings, The Lost Vikings, I Have No Mouth and I Must Scream, Robot Rage, Victor Vector &amp; Yondo) play from the sites that preserve them: the Internet Archive, RetroGames.cc, itch.io and yag.im. Most of the DOS ones can also boot <b>your own copy</b> in this site's DOSBox: choose a zip of the game folder and it stays in your browser, saves and all. On the Run's home is gone, so there's a tribute to it instead.</p>
+      <p><b>Getting online.</b> Internet Explorer visits the 1990s web through the Internet Archive's Wayback Machine: pick a year next to the address bar and type any site. America Online dials in (speakers up), and the Inbox has letters from me. Writing back goes through LinkedIn.</p>
       <p><b>Screen savers and colour schemes</b> are in Display Properties (right-click the desktop, then Properties).</p>
       <p><b>Run commands:</b> help, navigator, kidspace, notepad, wordpad, calc, paint, iexplore, mail, aol, doom, pinball, solitaire, freecell, hearts, ski, gridiron, winmine, keen, arkanoid, arena, daggerfall, kq, settlers, dott, yoda, fable, lemmings, vikings, ihnm, robotrage, ontherun, victor, linkedin, juice, dos, about.</p>
       <p style="color:#555">A fan-made homage. Windows is a trademark of Microsoft; Packard Bell Navigator was made by Ark Interface/Packard Bell. Not affiliated. All artwork here is original.</p></div>`;
@@ -595,7 +598,7 @@ const VIEWS = {
       "Right-click the desktop and choose Properties to try wallpapers from Windows 3.1 all the way to XP.",
       "Start > Run… understands a few commands. Try typing kidspace.",
       "Internet Explorer has a time machine. Pick a year next to the address bar, type any website, and see it the way it looked back then.",
-      "dom Online will dial in for you. Turn your speakers up for the modem.",
+      "America Online will dial in for you. Turn your speakers up for the modem.",
       "Display Properties has screen savers and colour schemes now. Hot Dog Stand is in there. I'm sorry.",
       "My old green-screen homepage and a few retired apps are in the Recycle Bin. I couldn't bring myself to empty it.",
       "Minesweeper: right-click to flag. Click a number with both buttons to chord. Good luck on Expert.",
@@ -653,8 +656,10 @@ function openNavRoom(id, room) {
 const startBtn = $("#startBtn"), startMenu = $("#startMenu");
 const START = [
   { label: "Programs", icon: "apps", sub: [
-    { label: "Accessories", icon: "folder", sub: [{ label: "Games", icon: "folder", sub: ["freecell", "hearts", "minesweeper", "solitaire", "ski"] }, "-", "calc", "notepad", "paint", "wordpad", "find"] },
-    { label: "Games", icon: "folder", sub: ["solitaire", "freecell", "hearts", "minesweeper", "pinball", "ski", "gridiron", "doom", "-", "keen4", "ontherun", "robotrage", "victorvector", "arkanoid", "arena", "daggerfall", "-", "kq1", "settlers2", "dott", "yoda", "fable", "lemmings", "vikings", "ihnm"] },
+    { label: "Accessories", icon: "folder", sub: [{ label: "Games", icon: "folder", sub: ["freecell", "hearts", "minesweeper", "pinball", "ski", "solitaire"] }, "-", "calc", "notepad", "paint", "wordpad", "find"] },
+    { label: "Games", icon: "folder", sub: [
+      { label: "Built for dom 95", icon: "folder", sub: ["gridiron", "ontherun", "doom"] },
+      { label: "Emulated & Classic", icon: "folder", sub: ["keen4", "arkanoid", "arena", "daggerfall", "kq1", "settlers2", "dott", "-", "yoda", "fable", "lemmings", "vikings", "ihnm", "-", "robotrage", "victorvector"] }] },
     { label: "My Apps", icon: "folder", sub: Object.keys(APPS).map(k => "app-" + k) },
     { label: "Online Services", icon: "folder", sub: ["domonline"] },
     { label: "Packard Bell", icon: "folder", sub: ["navigator", "navigator39"] }, "iexplore", "inbox", "linkedin", "toolbox", "terminal"] },
@@ -733,7 +738,7 @@ function shutdownDialog() {
 
 // ---------------------------------------------------------------- CRT power off / on
 // The tube collapses straight to a white line and a dot, and we pull back to see the monitor
-// sitting on the desk. Its power button turns dom 95 back on.
+// sitting on the desk beside its Dell Dimension. Either power button turns dom 95 back on.
 let poweredOff = false;
 const POWER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8" stroke="#5a5446" stroke-width="2.6" stroke-linecap="round"/><path d="M7 6.5a7.5 7.5 0 1 0 10 0" fill="none" stroke="#5a5446" stroke-width="2.6" stroke-linecap="round"/></svg>`;
 function powerOff() {
@@ -755,20 +760,40 @@ function collapse() {
   body.addEventListener("animationend", e => { if (e.target === body && e.animationName === "crtOff") after(); });
   setTimeout(after, 1000);
 }
+// the Dell wordmark with its tilted E, drawn rather than borrowed
+const DELL_SVG = `<svg class="dell" viewBox="0 0 108 34" aria-label="Dell" role="img"><g font-family="'Arial Black','Arial Bold',Arial,sans-serif" font-weight="900" font-size="32" fill="currentColor">
+  <text x="0" y="29">D</text><text x="0" y="0" transform="translate(41 17) rotate(-30) translate(-10.5 11.5)">E</text><text x="58" y="29" letter-spacing="-1">LL</text></g></svg>`;
 function showMonitor(instant) {
   const old = $("#crt"); if (old) old.remove();
-  const vw = window.innerWidth, vh = window.innerHeight, k = 0.72;
-  const gw = Math.round(vw * k), gh = Math.round(vh * k), s = vw / gw;
-  const bz = Math.round(Math.max(12, Math.min(vw, vh) * 0.04)), chin = Math.round(Math.max(36, vh * 0.085));
-  const mw = gw + bz * 2, mh = gh + bz * 2 + chin;
-  const left = Math.round((vw - mw) / 2), top = Math.max(6, Math.round((vh * 0.95 - mh) / 2));
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const bz = Math.round(Math.max(10, Math.min(vw, vh) * 0.035)), chin = Math.round(Math.max(30, Math.min(vh * 0.075, vw * 0.11)));
+  // shrink the monitor until it and the Dimension tower beside it both fit on the desk
+  let k = 0.7, gw, gh, mw, mh, th, tw, gap;
+  for (; k > 0.25; k -= 0.01) {
+    gw = Math.round(vw * k); gh = Math.round(vh * k);
+    mw = gw + bz * 2; mh = gh + bz * 2 + chin;
+    tw = Math.round(Math.min(mh * 1.04 * 0.42, mw * 0.5)); th = Math.round(Math.min(mh * 1.04, tw * 2.6)); gap = Math.round(Math.max(10, mw * 0.06));
+    if (mw + gap + tw * 1.12 <= vw * 0.95 && Math.max(mh, th) <= vh * 0.88) break;
+  }
+  const s = vw / gw, rig = mw + gap + tw;
+  // both stand on the desk top, which is the strip along the bottom of the screen
+  const left = Math.round((vw - rig) / 2 + tw * 0.06), top = Math.round(vh * 0.935 - mh);
   const el = h(`<div id="crt" role="dialog" aria-label="The computer is off">
     <div class="tube" style="left:${left}px;top:${top}px;--bz:${bz}px;--chin:${chin}px">
       <div class="shell"><div class="glass" style="width:${gw}px;height:${gh}px">${instant ? "" : `<div class="dot"></div>`}</div></div>
-      <div class="chin"><span class="badge">dom<b>95</b></span><span class="vents"></span><i class="led" title="Standby"></i><button class="power" aria-label="Power" title="Power">${POWER_SVG}</button></div>
-    </div><p class="hint">Press the power button to turn dom 95 back on</p></div>`);
+      <div class="chin"><span class="badge">${DELL_SVG}</span><span class="vents"></span><i class="led" title="Standby"></i><button class="power" aria-label="Monitor power" title="Power">${POWER_SVG}</button></div>
+      <div class="tower" style="left:${mw + gap}px;width:${tw}px;height:${th}px;--tw:${tw}px">
+        <i class="side"></i>
+        <div class="bay cd"><i class="tray"></i><i class="eject"></i><i class="cdled"></i></div>
+        <div class="bay blank"></div>
+        <div class="fdd"><i class="slot"></i><i class="fbtn"></i></div>
+        <div class="plate">${DELL_SVG}<span>DIMENSION</span></div>
+        <div class="ctl"><button class="power tpower" aria-label="Power" title="Power">${POWER_SVG}</button><span class="lights"><i class="pled" title="Power"></i><i class="hdd" title="Hard disk"></i></span></div>
+        <i class="grille"></i>
+      </div>
+    </div></div>`);
   document.body.appendChild(el);
-  const mon = $(".tube", el), btn = $(".power", el);
+  const mon = $(".tube", el), btn = $(".tpower", el);
   // the zoom starts with the glass filling the window exactly, so it reads as one continuous shot
   const full = `translate(${vw / 2 - left - (bz + gw / 2) * s}px, ${vh / 2 - top - (bz + gh / 2) * s}px) scale(${s})`;
   const ready = () => { el.classList.add("ready"); btn.focus({ preventScroll: true }); };
@@ -779,15 +804,19 @@ function showMonitor(instant) {
     mon.addEventListener("transitionend", ready, { once: true });
     setTimeout(ready, 2600);
   }
-  btn.addEventListener("click", () => powerOn(el, mon, full), { once: true });
+  let pressed = false;
+  el.querySelectorAll(".power").forEach(b => b.addEventListener("click", () => { if (!pressed) { pressed = true; powerOn(el, mon, full, b); } }));
 }
-function powerOn(el, mon, full) {
+function powerOn(el, mon, full, btn) {
   window.removeEventListener("resize", onOffResize);
-  const btn = $(".power", el); btn.classList.add("down"); setTimeout(() => btn.classList.remove("down"), 170);
-  $(".led", el).classList.add("green"); el.classList.remove("ready"); sfx.crtOn();
-  setTimeout(() => $(".glass", el).classList.add("on"), 220);
-  setTimeout(() => { mon.classList.add("zoom"); mon.style.transform = full; }, 420);
-  setTimeout(() => { sessionStorage.setItem("w95.poweron", "1"); sessionStorage.removeItem("w95.chimed"); location.reload(); }, 420 + 1550);
+  btn.classList.add("down"); setTimeout(() => btn.classList.remove("down"), 170);
+  // the tower is the real switch: its lights come on first and the monitor follows
+  const tower = btn.classList.contains("tpower"), lag = tower ? 380 : 0;
+  $(".tower", el).classList.add("on");
+  setTimeout(() => { $(".led", el).classList.add("green"); el.classList.remove("ready"); sfx.crtOn(); }, lag);
+  setTimeout(() => $(".glass", el).classList.add("on"), lag + 220);
+  setTimeout(() => { mon.classList.add("zoom"); mon.style.transform = full; }, lag + 420);
+  setTimeout(() => { sessionStorage.setItem("w95.poweron", "1"); sessionStorage.removeItem("w95.chimed"); location.reload(); }, lag + 420 + 1550);
 }
 function onOffResize() { if (poweredOff && $("#crt") && $("#crt").classList.contains("ready")) showMonitor(true); }
 window.addEventListener("resize", onOffResize);
@@ -817,12 +846,12 @@ tray.insertBefore(netBtn, soundBtn); tray.insertBefore(mailBtn, netBtn);
 let netSince = 0;
 function setOnline(on) {
   if (on) { if (!netSince) netSince = Date.now(); sessionStorage.setItem("w95.online", "1"); } else { netSince = 0; sessionStorage.removeItem("w95.online"); }
-  netBtn.hidden = !on; netBtn.title = "Connected to dom Online at 28,800 bps";
+  netBtn.hidden = !on; netBtn.title = "Connected to America Online at 28,800 bps";
 }
 setOnline(sessionStorage.getItem("w95.online") === "1");
 netBtn.addEventListener("click", async () => {
   const s = Math.floor((Date.now() - netSince) / 1000), dur = `${String(Math.floor(s / 3600)).padStart(2, "0")}:${String(Math.floor(s / 60) % 60).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
-  const r = await msgbox("Connected to dom Online", `Connected at 28,800 bps<br>Duration: ${dur}<br>Bytes received: ${(s * 2817).toLocaleString()}<br>Bytes sent: ${(s * 412).toLocaleString()}`, { buttons: ["OK", "Disconnect"] });
+  const r = await msgbox("Connected to America Online", `Connected at 28,800 bps<br>Duration: ${dur}<br>Bytes received: ${(s * 2817).toLocaleString()}<br>Bytes sent: ${(s * 412).toLocaleString()}`, { buttons: ["OK", "Disconnect"] });
   if (r === 1) { setOnline(false); wins.forEach(w => { try { w.frame && w.frame.contentWindow.postMessage({ type: "net-hangup" }, location.origin); } catch (e) {} }); }
 });
 const mailUnread = () => { try { const st = JSON.parse(localStorage.getItem("w95.mail") || "{}"); return ["welcome", "tips", "contact"].filter(id => !(st.read || []).includes(id)).length; } catch (e) { return 0; } };

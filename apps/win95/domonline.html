@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dom Online</title>
+<title>America Online</title>
 <link rel="stylesheet" href="w95app.css">
 <style>
 #stage { flex: 1; position: relative; min-height: 0; overflow: hidden; background: #0a3d7a; }
@@ -79,7 +79,7 @@
 </head>
 <body>
 <div id="app">
-  <div id="titlebar"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffd84a" stroke="#0a3d7a"/><path d="M3 9 L8 4 L13 9 Z" fill="#0a3d7a"/></svg><span class="tt">dom Online</span></div>
+  <div id="titlebar"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#ffd84a" stroke="#0a3d7a"/><path d="M3 9 L8 4 L13 9 Z" fill="#0a3d7a"/></svg><span class="tt">America Online</span></div>
   <div id="menu"></div>
   <div id="stage">
     <!-- Sign On -->
@@ -87,7 +87,7 @@
       <div class="panel">
         <div class="ptitle">Welcome</div>
         <div class="brand"><svg viewBox="0 0 72 72" id="logo"></svg>
-          <div><div class="wm"><b>dom</b> Online</div><div class="tag">Version 3.0 for dom 95 · The whole world, at 28.8 kbps</div></div></div>
+          <div><div class="wm"><b>America</b> Online</div><div class="tag">Version 3.0 for dom 95 · The whole world, at 28.8 kbps</div></div></div>
         <div class="fields">
           <label for="sn">Select Screen Name:</label><select class="field" id="sn"><option>Guest</option><option>New User</option><option>dom95fan</option></select>
           <label for="pw">Enter Password:</label><input class="field" id="pw" type="password" value="dom95" autocomplete="off">
@@ -195,8 +195,8 @@ function say(text) {
 let signedOnAt = 0, idleT = 0, clockT = 0;
 $("#go").addEventListener("click", signOn);
 $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") signOn(); });
-$("#setup").addEventListener("click", () => dialog("dom Online Setup", `<p>Modem: <b>Generic 28.8 Data/Fax Modem</b> on COM2</p><p>Access number: <b>555-0195</b> (local, probably)</p><label><input type="checkbox" checked> Dial 9 to reach an outside line</label><label><input type="checkbox"> Disable call waiting (*70)</label><label><input type="checkbox" id="spk" ${W95.muted() ? "" : "checked"}> Modem speaker on</label>`, { buttons: ["OK", "Cancel"] }).then(r => {}));
-$("#help").addEventListener("click", () => dialog("dom Online Help", "<p>Click <b>SIGN ON</b> to dial in. Your modem will make some noise. That's normal. That's the best part.</p><p>Once you're on: read your mail, browse the Web, chat in the Lobby, or type a Keyword.</p><p style='color:#808080'>dom Online is a parody for this site. It isn't, and never was, a real online service.</p>", { icon: "info" }));
+$("#setup").addEventListener("click", () => dialog("America Online Setup", `<p>Modem: <b>Generic 28.8 Data/Fax Modem</b> on COM2</p><p>Access number: <b>555-0195</b> (local, probably)</p><label><input type="checkbox" checked> Dial 9 to reach an outside line</label><label><input type="checkbox"> Disable call waiting (*70)</label><label><input type="checkbox" id="spk" ${W95.muted() ? "" : "checked"}> Modem speaker on</label>`, { buttons: ["OK", "Cancel"] }).then(r => {}));
+$("#help").addEventListener("click", () => dialog("America Online Help", "<p>Click <b>SIGN ON</b> to dial in. Your modem will make some noise. That's normal. That's the best part.</p><p>Once you're on: read your mail, browse the Web, chat in the Lobby, or type a Keyword.</p><p style='color:#808080'>This America Online is a tribute built for this site. It's not affiliated with AOL, and it won't actually connect you to anything.</p>", { icon: "info" }));
 
 async function signOn() {
   const name = $("#sn").value;
@@ -211,7 +211,7 @@ async function signOn() {
   const bar = $("#cbar"); bar.innerHTML = "";
   ["s1", "s2", "s3"].forEach(s => $("#" + s).classList.remove("on")); $("#s1").classList.add("on");
   $("#status").textContent = "Dialing 555-0195...";
-  const steps = ["Step 1: Dialing 555-0195...", "Step 2: Waiting for answer...", "Step 3: Connecting at 28,800 bps...", "Step 4: Checking password...", "Step 5: Loading dom Online..."];
+  const steps = ["Step 1: Dialing 555-0195...", "Step 2: Waiting for answer...", "Step 3: Connecting at 28,800 bps...", "Step 4: Checking password...", "Step 5: Loading America Online..."];
   const ok = await Modem.play("95550195", (txt, i) => {
     $("#cstat").textContent = steps[i]; $("#status").textContent = steps[i].replace(/^Step \d: /, "");
     if (i >= 2) $("#s2").classList.add("on"); if (i >= 4) $("#s3").classList.add("on");
@@ -228,7 +228,7 @@ function enter(name) {
   sessionStorage.setItem("w95.online", "1");
   if (W95.EMBEDDED) try { parent.postMessage({ type: "net-online" }, location.origin); } catch (e) {}
   $("#status").textContent = "Connected at 28,800 bps";
-  W95.title("dom Online - Welcome, " + name + "!");
+  W95.title("America Online - Welcome, " + name + "!");
   setTimeout(() => say("Welcome! You have mail."), 300);
   $("#flag").animate([{ transform: "translateY(0)" }, { transform: "translateY(-2px)" }], { duration: 300, iterations: 6, direction: "alternate" });
   renderBuddies();
@@ -242,14 +242,14 @@ function signOff(silent) {
   sessionStorage.removeItem("w95.online");
   if (W95.EMBEDDED) try { parent.postMessage({ type: "net-offline" }, location.origin); } catch (e) {}
   show("signon"); $("#status").textContent = "Not connected"; $("#clock").textContent = "00:00";
-  W95.title("dom Online");
+  W95.title("America Online");
 }
 // classic idle warning
 function poke() {
   clearTimeout(idleT);
   if ($("#online").hidden) return;
   idleT = setTimeout(async () => {
-    const r = await dialog("dom Online", "<p>You've been idle for a while. Do you want to stay online?</p><p style='color:#808080'>(Somebody might need to use the phone.)</p>", { buttons: ["Stay Online", "Sign Off"], icon: "warn" });
+    const r = await dialog("America Online", "<p>You've been idle for a while. Do you want to stay online?</p><p style='color:#808080'>(Somebody might need to use the phone.)</p>", { buttons: ["Stay Online", "Sign Off"], icon: "warn" });
     if (r === 1) signOff(); else poke();
   }, 4 * 60 * 1000);
 }
@@ -395,14 +395,14 @@ $("#chatForm").addEventListener("submit", e => {
 W95.menubar($("#menu"), {
   File: [["Sign Off", () => !$("#online").hidden ? signOff() : null], "-", ["Exit", W95.EMBEDDED ? () => { if (!$("#online").hidden) signOff(true); W95.exit(); } : null]],
   Mail: [["Read Mail", () => W95.openApp("inbox")], ["Write Mail", () => W95.openApp("inbox")]],
-  Members: [["Chat in the Lobby", () => !$("#online").hidden ? openChat() : dialog("dom Online", "<p>Sign on first.</p>", { icon: "info" })], ["Buddy List", () => flash("buddy")]],
-  Help: [["About dom Online", () => dialog("About dom Online", "<p><b>dom Online 3.0</b></p><p>A loving parody of 1990s dial-up online services, made for dom 95. The modem and the voice are synthesised in your browser.</p><p style='color:#808080'>Not affiliated with any real online service, past or present.</p>", { icon: "info" })]]
+  Members: [["Chat in the Lobby", () => !$("#online").hidden ? openChat() : dialog("America Online", "<p>Sign on first.</p>", { icon: "info" })], ["Buddy List", () => flash("buddy")]],
+  Help: [["About America Online", () => dialog("About America Online", "<p><b>America Online 3.0</b></p><p>A loving tribute to 1990s dial-up America Online, rebuilt for dom 95. The modem and the voice are synthesised in your browser.</p><p style='color:#808080'>Not affiliated with AOL. No AOL software, artwork or sounds are used.</p>", { icon: "info" })]]
 });
 
 // already online elsewhere on the desktop? still make them sign on (that's the fun part)
 show("signon");
 window.addEventListener("pagehide", () => { Modem.stop(); });
-window.addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.type === "net-hangup" && !$("#online").hidden) { signOff(true); dialog("dom Online", "<p>You have been disconnected.</p>", { icon: "warn" }); } });
+window.addEventListener("message", e => { if (e.origin === location.origin && e.data && e.data.type === "net-hangup" && !$("#online").hidden) { signOff(true); dialog("America Online", "<p>You have been disconnected.</p>", { icon: "warn" }); } });
 </script>
 </body>
 </html>

@@ -217,7 +217,7 @@ function showOffline(entry) {
 // --------------------------------------------------------------- Dial-up Connection dialog (autodial)
 function dial() {
   const p = dialog("Dial-up Connection", `<p>Select the service you want to connect to, and then enter your user name and password.</p>
-    <label>Connect to: <select class="field" style="flex:1"><option>dom Online</option></select></label>
+    <label>Connect to: <select class="field" style="flex:1"><option>America Online</option></select></label>
     <label>User name: <input class="field" style="flex:1" value="guest" id="dUser"></label>
     <label>Password: <input class="field" style="flex:1" type="password" value="dom95" id="dPass"></label>
     <label><input type="checkbox" checked> Save password</label>
@@ -226,7 +226,7 @@ function dial() {
   return p.then(r => r === 0 ? connecting() : false);
 }
 async function connecting() {
-  const p = dialog("Connecting to dom Online", `<div style="display:flex;gap:12px;align-items:center"><svg class="ico32" viewBox="0 0 32 32"><rect x="2" y="8" width="28" height="14" rx="2" fill="#d8d8d8" stroke="#000"/><rect x="6" y="12" width="3" height="2" fill="#0c0" id="led1"/><rect x="11" y="12" width="3" height="2" fill="#0c0"/><rect x="16" y="12" width="3" height="2" fill="#060" id="led3"/><rect x="4" y="22" width="4" height="3"/><rect x="24" y="22" width="4" height="3"/></svg>
+  const p = dialog("Connecting to America Online", `<div style="display:flex;gap:12px;align-items:center"><svg class="ico32" viewBox="0 0 32 32"><rect x="2" y="8" width="28" height="14" rx="2" fill="#d8d8d8" stroke="#000"/><rect x="6" y="12" width="3" height="2" fill="#0c0" id="led1"/><rect x="11" y="12" width="3" height="2" fill="#0c0"/><rect x="16" y="12" width="3" height="2" fill="#060" id="led3"/><rect x="4" y="22" width="4" height="3"/><rect x="24" y="22" width="4" height="3"/></svg>
     <div><p style="margin:0 0 4px">Number: 555-0195</p><p style="margin:0">Status: <b id="dStat">Dialing...</b></p></div></div>`, { buttons: ["Cancel"], width: 330 });
   const blink = setInterval(() => { const l = document.getElementById("led3"); if (l) l.setAttribute("fill", l.getAttribute("fill") === "#0f0" ? "#060" : "#0f0"); }, 140);
   const done = Modem.play("5550195", txt => { const s = document.getElementById("dStat"); if (s) s.textContent = txt; status.textContent = txt; });

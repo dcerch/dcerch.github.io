@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>SkiDom</title>
+<title>SkiFree</title>
 <style>
 :root{--font:"MS Sans Serif","Microsoft Sans Serif",Tahoma,sans-serif;
   --raised:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf;
@@ -63,10 +63,10 @@ button.w95:focus-visible{outline:1px dotted #000;outline-offset:-5px}
 </head>
 <body>
 <div id="app">
-  <div id="titlebar"><span id="ticon"></span><span>SkiDom</span></div>
+  <div id="titlebar"><span id="ticon"></span><span>SkiFree</span></div>
   <div id="menubar" role="menubar"></div>
   <div id="stage">
-    <canvas id="cv" aria-label="SkiDom game area"></canvas>
+    <canvas id="cv" aria-label="SkiFree game area"></canvas>
     <div id="hud" aria-live="off">
       <span>Time:</span><span id="hTime">0:00:00</span>
       <span>Dist:</span><span id="hDist">0m</span>
@@ -155,7 +155,7 @@ const MENUS = [
   ['&Help', [
     ['&How to Play', 'help', 'F1'],
     '-',
-    ['&About SkiDom', 'about', '']
+    ['&About SkiFree', 'about', '']
   ]]
 ];
 const amp = (s) => s.replace(/&(.)/, '<u>$1</u>');
@@ -819,7 +819,7 @@ function updateEaten(dt) {
   if (e.t > 3.3 && !G.overShown) {
     G.overShown = true;
     const dist = Math.floor(G.maxY / PXM);
-    msgBox('SkiDom', 'The snow beast caught you after <b>' + dist + 'm</b>.<br>Style: ' + G.style + '.  Best: ' + prefs.bestDist + 'm.<br><br>Press F2 to ski again.',
+    msgBox('SkiFree', 'The snow beast caught you after <b>' + dist + 'm</b>.<br>Style: ' + G.style + '.  Best: ' + prefs.bestDist + 'm.<br><br>Press F2 to ski again.',
       [['Ski Again', newGame, true], ['OK', null, false]]);
   }
 }
@@ -1065,7 +1065,7 @@ function action(a) {
         '<b>F</b> fast mode \u00b7 <b>F2</b> new game \u00b7 <b>F3</b>/<b>Esc</b> pause.<br><br>Avoid trees, rocks, other skiers and dogs. And whatever you do, keep skiing...');
       break;
     case 'about':
-      msgBox('About SkiDom', '<b>SkiDom</b> \u2014 a tribute recreation for dom 95.<br>Not affiliated with Microsoft.<br><br>Inspired by a certain 1991 ski game. All art and code are original.');
+      msgBox('About SkiFree', '<b>SkiFree</b> \u2014 a tribute recreation for dom 95.<br>Not affiliated with Microsoft or the original SkiFree (Chris Pirih, 1991).<br><br>All art and code are original.');
       break;
   }
 }
