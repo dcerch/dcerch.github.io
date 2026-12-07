@@ -1,0 +1,106 @@
+/* AdKit: the shared "mobile game ad" look for the As Seen in Ads games. Original styling. */
+:root { --ak-accent: #ff9f1a; --ak-accent2: #e2560c; --ak-ink: #fff; --ak-good: #3ad65a; --ak-bad: #ff3b3b;
+  --ak-font: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden; color: var(--ak-ink); font: 800 15px var(--ak-font);
+  user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+/* a 9:16 phone-shaped stage, letterboxed on wide screens */
+#ak-shell { position: absolute; inset: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 40%, #2a2f3a, #0c0d12 75%); }
+body.desk #ak-shell { bottom: 22px; }
+#ak-stage { position: relative; overflow: hidden; background: #000; container-type: size; box-shadow: 0 0 0 1px #000, 0 20px 60px rgba(0,0,0,.6); }
+#ak-view { position: absolute; inset: 0; }
+#ak-view canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+/* HUD */
+#ak-hud { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 2cqw; padding: 3cqw 3cqw 2cqw; z-index: 5; pointer-events: none; }
+#ak-hud > * { pointer-events: auto; }
+#ak-hud .lvl { padding: 1.2cqw 3.5cqw; border-radius: 99px; background: rgba(0,0,0,.45); font-size: 4.2cqw; text-shadow: 0 2px 0 #000; }
+#ak-hud .coins { margin-left: auto; display: flex; align-items: center; gap: 1.4cqw; padding: 1cqw 3cqw 1cqw 1.2cqw; border-radius: 99px; background: rgba(0,0,0,.45); font-size: 4.2cqw; }
+#ak-hud .coins i { width: 5.6cqw; height: 5.6cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff7b0, #ffc81a 45%, #c98a00); box-shadow: inset 0 -2px 0 rgba(0,0,0,.25); }
+#ak-hud button { width: 9cqw; height: 9cqw; border-radius: 2.4cqw; border: 0; font-size: 4.6cqw; color: #fff; background: rgba(0,0,0,.45); cursor: pointer; display: grid; place-items: center; padding: 0; }
+body.ak-menu #ak-hud { display: none; }
+
+/* buttons */
+.ak-btn { font: 900 5.4cqw var(--ak-font); color: #fff; text-shadow: 0 .4cqw 0 rgba(0,0,0,.35); letter-spacing: .03em; cursor: pointer;
+  padding: 3cqw 7cqw; min-height: 13cqw; border: 0; border-radius: 4cqw; background: linear-gradient(#59e46d, #1fa53a);
+  box-shadow: 0 1.4cqw 0 #137a28, 0 2.4cqw 3cqw rgba(0,0,0,.35); touch-action: manipulation; }
+.ak-btn:active { transform: translateY(1cqw); box-shadow: 0 .4cqw 0 #137a28; }
+.ak-btn.orange { background: linear-gradient(#ffc24a, var(--ak-accent2)); box-shadow: 0 1.4cqw 0 #9c3a06, 0 2.4cqw 3cqw rgba(0,0,0,.35); }
+.ak-btn.blue { background: linear-gradient(#5cb6ff, #1f6fe0); box-shadow: 0 1.4cqw 0 #10449a, 0 2.4cqw 3cqw rgba(0,0,0,.35); }
+.ak-btn.grey { background: linear-gradient(#9aa3b2, #5c6577); box-shadow: 0 1.4cqw 0 #3a4150, 0 2.4cqw 3cqw rgba(0,0,0,.35); font-size: 4.4cqw; }
+.ak-btn.pulse { animation: akPulse .9s ease-in-out infinite; }
+@keyframes akPulse { 50% { transform: scale(1.07); } }
+
+/* overlays */
+.ak-layer { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqw; padding: 6cqw; text-align: center; }
+.ak-layer.dim { background: rgba(0,0,0,.62); }
+.ak-big { font: 900 13cqw/1 var(--ak-font); letter-spacing: .02em; -webkit-text-stroke: .6cqw #000; paint-order: stroke fill; text-shadow: 0 1.2cqw 0 #000; }
+.ak-big.fail { color: var(--ak-bad); animation: akShake .5s; }
+.ak-big.win { color: #ffe14a; animation: akPop .5s cubic-bezier(.2, 1.6, .4, 1); }
+.ak-mid { font: 900 7cqw/1.1 var(--ak-font); -webkit-text-stroke: .4cqw #000; paint-order: stroke fill; text-shadow: 0 .8cqw 0 #000; }
+.ak-sub { font-size: 4.4cqw; line-height: 1.35; color: #e8ecf5; text-shadow: 0 2px 0 #000; max-width: 86cqw; }
+.ak-emoji { font-size: 24cqw; line-height: 1; filter: drop-shadow(0 1.4cqw 0 rgba(0,0,0,.4)); }
+.ak-row { display: flex; gap: 3cqw; flex-wrap: wrap; justify-content: center; }
+@keyframes akShake { 20% { transform: translateX(-3cqw) rotate(-3deg); } 40% { transform: translateX(3cqw) rotate(3deg); } 60% { transform: translateX(-2cqw); } 80% { transform: translateX(2cqw); } }
+@keyframes akPop { from { transform: scale(.2); opacity: 0; } }
+.ak-stars { display: flex; gap: 2cqw; font-size: 14cqw; line-height: 1; }
+.ak-stars span { color: #444; -webkit-text-stroke: .4cqw #000; animation: akPop .4s both; }
+.ak-stars span.on { color: #ffd21a; }
+.ak-stars span:nth-child(2) { animation-delay: .15s; margin-top: -3cqw; } .ak-stars span:nth-child(3) { animation-delay: .3s; }
+
+/* choose-one cards (rescue scenes, gate picks, refugees) */
+.ak-choices { display: flex; gap: 3cqw; justify-content: center; width: 100%; }
+.ak-choices button { flex: 1 1 0; max-width: 30cqw; aspect-ratio: 3/4; border: 0; border-radius: 4cqw; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1cqw;
+  background: linear-gradient(#ffffff, #dfe7f5); box-shadow: 0 1.4cqw 0 #8a97b0, 0 2.4cqw 3cqw rgba(0,0,0,.4); color: #23304a; font: 900 3.8cqw var(--ak-font); animation: akPop .35s both; }
+.ak-choices button b { font-size: 15cqw; line-height: 1; }
+.ak-choices button:nth-child(2) { animation-delay: .1s; } .ak-choices button:nth-child(3) { animation-delay: .2s; }
+.ak-choices button:active { transform: translateY(1cqw); }
+
+/* banner ("LEVEL 7") and splash ("ONLY 3% CAN PASS!") */
+.ak-banner { position: absolute; left: 0; right: 0; top: 38%; z-index: 7; pointer-events: none; text-align: center; padding: 3cqw 0;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,.65) 20%, rgba(0,0,0,.65) 80%, transparent); animation: akBanner 1.6s ease forwards; }
+.ak-banner b { display: block; font: 900 10cqw/1 var(--ak-font); color: #fff; -webkit-text-stroke: .4cqw #000; paint-order: stroke fill; }
+.ak-banner span { display: block; margin-top: 1.4cqw; font-size: 4.2cqw; color: #ffe14a; }
+@keyframes akBanner { 0% { transform: translateX(100%); } 18%, 78% { transform: none; opacity: 1; } 100% { transform: translateX(-100%); opacity: 0; } }
+.ak-splash { position: absolute; left: 4cqw; right: 4cqw; top: 15%; z-index: 7; pointer-events: none; text-align: center; transform: rotate(-4deg);
+  font: 900 9cqw/1.05 var(--ak-font); color: #ffe14a; -webkit-text-stroke: .5cqw #000; paint-order: stroke fill; text-shadow: 0 1cqw 0 #000; animation: akSplash 1s ease-in-out infinite alternate; }
+.ak-splash em { font-style: normal; color: var(--ak-bad); }
+@keyframes akSplash { to { transform: rotate(-4deg) scale(1.06); } }
+.ak-toast { position: absolute; left: 50%; top: 22%; z-index: 7; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  font: 900 7cqw var(--ak-font); color: #fff; -webkit-text-stroke: .35cqw #000; paint-order: stroke fill; animation: akToast 1.1s ease-out forwards; }
+@keyframes akToast { from { opacity: 0; transform: translate(-50%, 4cqw) scale(.6); } 20% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 80% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -6cqw); } }
+
+/* the fake "ad" chrome */
+.ak-adtag { position: absolute; left: 3cqw; top: 3cqw; z-index: 9; padding: .6cqw 2cqw; border-radius: 1cqw; background: #ffd21a; color: #000; font-size: 3.4cqw; }
+.ak-skip { position: absolute; right: 3cqw; top: 3cqw; z-index: 9; padding: 1.4cqw 3cqw; border-radius: 99px; border: 0; background: rgba(0,0,0,.6); color: #fff; font: 800 3.6cqw var(--ak-font); cursor: pointer; }
+.ak-skip:disabled { opacity: .7; cursor: default; }
+.ak-cta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; display: flex; align-items: center; gap: 3cqw; padding: 4cqw;
+  background: linear-gradient(transparent, rgba(0,0,0,.85) 30%); }
+.ak-cta .ic { width: 15cqw; height: 15cqw; border-radius: 3.4cqw; flex: none; box-shadow: 0 1cqw 2cqw rgba(0,0,0,.5); display: grid; place-items: center; font-size: 9cqw; }
+.ak-cta .nm { flex: 1; text-align: left; font-size: 4.4cqw; line-height: 1.2; } .ak-cta .nm small { display: block; color: #ffd21a; font-size: 3.4cqw; }
+.ak-cta .ak-btn { padding: 2cqw 5cqw; min-height: 11cqw; font-size: 4.6cqw; }
+
+/* tutorial hand */
+.ak-hand { position: absolute; z-index: 6; width: 13cqw; height: 16.25cqw; margin: -.6cqw 0 0 -4.9cqw; pointer-events: none; filter: drop-shadow(0 1cqw 1cqw rgba(0,0,0,.5)); transform-origin: 38% 5%; }
+.ak-hand svg { display: block; width: 100%; height: 100%; }
+.ak-hand.tap { animation: akTap .8s ease-in-out infinite; }
+@keyframes akTap { 50% { transform: scale(.85) translate(1cqw, 1cqw); } }
+
+/* title menu */
+.ak-title { position: absolute; inset: 0; z-index: 8; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12cqh 6cqw 6cqh; text-align: center; }
+.ak-title .logo { font: 900 14cqw/.95 var(--ak-font); color: #fff; -webkit-text-stroke: .7cqw #000; paint-order: stroke fill; text-shadow: 0 1.6cqw 0 #000; transform: rotate(-3deg); }
+.ak-title .logo em { font-style: normal; color: var(--ak-accent); display: block; }
+.ak-title .tag { margin-top: 3cqw; font-size: 4.4cqw; color: #ffe; text-shadow: 0 2px 0 #000; }
+.ak-title .btns { display: flex; flex-direction: column; gap: 4cqw; width: 70cqw; }
+.ak-title .fine { font: 600 3cqw/1.35 var(--ak-font); color: rgba(255,255,255,.8); text-shadow: 0 1px 0 #000; }
+.ak-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.6cqw; width: 86cqw; max-height: 62cqh; overflow-y: auto; padding: 1cqw; touch-action: pan-y; }
+.ak-levels button { aspect-ratio: 1; border: 0; border-radius: 3cqw; font: 900 5.4cqw var(--ak-font); color: #fff; background: linear-gradient(#5cb6ff, #1f6fe0); box-shadow: 0 1cqw 0 #10449a; cursor: pointer; position: relative; }
+.ak-levels button:disabled { background: #3a4150; box-shadow: 0 1cqw 0 #23272f; color: #788; cursor: default; }
+.ak-levels button small { position: absolute; left: 0; right: 0; bottom: 4%; font-size: 2.6cqw; color: #ffd21a; }
+
+/* dom 95 status bar when running inside the desktop */
+#ak-bar { display: none; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; align-items: center; gap: 12px; padding: 0 8px; background: #c0c0c0; color: #000;
+  white-space: nowrap; overflow: hidden; font: 12px Tahoma, "MS Sans Serif", sans-serif; }
+body.desk #ak-bar { display: flex; } #ak-bar .r { margin-left: auto; }
+#ak-confetti { position: absolute; inset: 0; z-index: 9; pointer-events: none; width: 100%; height: 100%; }

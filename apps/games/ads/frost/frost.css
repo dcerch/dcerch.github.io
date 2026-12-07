@@ -1,0 +1,92 @@
+/* Frost Camp: game-specific UI on top of the AdKit frame. Original styling. */
+#fc-ui { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; font-family: var(--ak-font); }
+#fc-ui > * { position: absolute; }
+.fc-labels { inset: 0; }
+.fc-vig { inset: 0; opacity: 0; transition: opacity .6s; background-size: 100% 100%;
+  box-shadow: inset 0 0 12cqw 3cqw rgba(190, 230, 255, .75); }
+.fc-warmvig { inset: 0; opacity: 0; transition: opacity .8s; background: radial-gradient(ellipse at 50% 60%, transparent 55%, rgba(255, 150, 50, .16)); }
+.fc-wind { inset: -20%; opacity: 0; transition: opacity 1s;
+  background: repeating-linear-gradient(168deg, transparent 0 22px, rgba(255,255,255,.13) 22px 23px, transparent 23px 61px, rgba(255,255,255,.08) 61px 63px);
+  animation: fcWind .35s linear infinite; }
+@keyframes fcWind { from { transform: translate(0, 0); } to { transform: translate(-63px, 13px); } }
+.fc-red { inset: 0; opacity: 0; transition: opacity .3s; box-shadow: inset 0 0 14cqw 2cqw rgba(255, 40, 40, .55); }
+
+/* HUD below the kit HUD */
+.fc-hud { left: 3cqw; right: 3cqw; top: 14.5cqw; display: none; flex-direction: column; gap: 1.6cqw; align-items: stretch; }
+#fc-ui.play .fc-hud, #fc-ui.demo .fc-hud { display: flex; }
+.fc-row { display: flex; gap: 1.6cqw; align-items: center; }
+.fc-chip { display: flex; align-items: center; gap: 1.2cqw; padding: 1cqw 2.4cqw; border-radius: 99px; background: rgba(8, 16, 34, .62);
+  font-size: 3.7cqw; color: #fff; text-shadow: 0 2px 0 #000; white-space: nowrap; box-shadow: inset 0 0 0 .3cqw rgba(255,255,255,.12); }
+.fc-temp { font-size: 5.4cqw; padding: 1cqw 3cqw 1cqw 1.6cqw; background: linear-gradient(90deg, rgba(20, 60, 120, .85), rgba(8, 16, 34, .6)); }
+.fc-temp i { font-style: normal; font-size: 5cqw; }
+.fc-temp small { font-size: 2.8cqw; color: #bfe3ff; display: block; line-height: 1; }
+.fc-temp.warm { background: linear-gradient(90deg, rgba(200, 80, 10, .9), rgba(8, 16, 34, .6)); }
+.fc-temp.cold { background: linear-gradient(90deg, rgba(30, 110, 210, .9), rgba(8, 16, 34, .6)); }
+.fc-temp.deadly { background: linear-gradient(90deg, rgba(150, 210, 255, .95), rgba(8, 16, 34, .6)); color: #06203f; text-shadow: none; animation: fcBlink .7s infinite alternate; }
+.fc-temp.deadly small { color: #06203f; }
+@keyframes fcBlink { to { filter: brightness(1.3); } }
+.fc-clock { margin-left: auto; }
+.fc-clock b { color: #ffd77a; }
+.fc-clock.night b { color: #9cc8ff; }
+.fc-fuel { flex: 1; min-width: 0; }
+.fc-fuel .bar { flex: 1; height: 2.6cqw; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; position: relative; }
+.fc-fuel .bar u { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 99px; background: linear-gradient(90deg, #ff4b1a, #ffc23a); transition: width .25s; }
+.fc-fuel.low .bar u { background: #4aa8ff; animation: fcBlink .5s infinite alternate; }
+.fc-obj { align-self: flex-start; display: flex; flex-direction: column; gap: .6cqw; padding: 1.6cqw 2.6cqw; border-radius: 3cqw; background: rgba(8, 16, 34, .6);
+  font-size: 3.3cqw; text-shadow: 0 2px 0 #000; box-shadow: inset 0 0 0 .3cqw rgba(255,255,255,.12); }
+#fc-ui.demo .fc-obj { display: none; }
+.fc-obj div { display: flex; gap: 1.4cqw; align-items: center; }
+.fc-obj div::before { content: ""; width: 3.2cqw; height: 3.2cqw; border-radius: .8cqw; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 .4cqw rgba(255,255,255,.5); flex: none; }
+.fc-obj div.done { color: #8dff9b; }
+.fc-obj div.done::before { content: "✓"; display: grid; place-items: center; font-size: 2.8cqw; background: #2fc24a; box-shadow: none; color: #fff; }
+.fc-obj div span { opacity: .75; margin-left: auto; padding-left: 2cqw; }
+.fc-obj div.just { animation: akPop .5s cubic-bezier(.2,1.6,.4,1); }
+
+/* world labels */
+.fc-lbl, .fc-float { position: absolute; }
+.fc-lbl { left: 0; top: 0; transform: translate(-50%, -100%); white-space: nowrap; text-align: center; will-change: transform; }
+.fc-pad { padding: .8cqw 2.2cqw 1.2cqw; border-radius: 2.4cqw; background: rgba(8, 16, 34, .72); font-size: 3.2cqw; text-shadow: 0 1px 0 #000; box-shadow: 0 .6cqw 0 rgba(0,0,0,.35); }
+.fc-pad b { display: block; font-size: 3cqw; color: #bfe3ff; }
+.fc-pad.fuel b { color: #ffc274; }
+.fc-pad.hero b { color: #ffd84a; }
+.fc-pad .cost { display: flex; gap: 1.6cqw; justify-content: center; font-size: 3.8cqw; }
+.fc-pad .cost s { text-decoration: none; opacity: .35; }
+.fc-pad u { display: block; height: 1cqw; margin-top: .6cqw; border-radius: 99px; background: linear-gradient(90deg, #47e06b var(--p, 0%), rgba(255,255,255,.18) var(--p, 0%)); }
+.fc-pad.full { animation: fcBlink .4s infinite alternate; }
+.fc-wb { width: 7cqw; height: 1.3cqw; border-radius: 99px; background: rgba(0,0,0,.55); overflow: hidden; box-shadow: 0 0 0 .25cqw rgba(0,0,0,.45); }
+.fc-wb i { display: block; height: 100%; width: 100%; background: #ff9f2a; }
+.fc-wb.cold i { background: #58b4ff; } .fc-wb.sick i { background: #8bd85a; } .fc-wb.hp i { background: #ff4848; } .fc-wb.ally i { background: #3be06a; }
+.fc-wb em { position: absolute; left: 50%; bottom: 120%; transform: translateX(-50%); font-style: normal; font-size: 3.6cqw; line-height: 1; }
+.fc-tag { font-size: 3.4cqw; padding: .4cqw 1.6cqw; border-radius: 99px; background: rgba(0,0,0,.55); }
+.fc-max { font-size: 3.8cqw; color: #ffe14a; -webkit-text-stroke: .3cqw #000; paint-order: stroke fill; animation: fcBlink .4s infinite alternate; }
+.fc-float { left: 0; top: 0; font-size: 4.4cqw; color: #fff; -webkit-text-stroke: .35cqw #000; paint-order: stroke fill; white-space: nowrap; animation: fcFloat .9s ease-out forwards; }
+.fc-float.dmg { color: #ffdf3a; } .fc-float.hurt { color: #ff5a5a; } .fc-float.heal { color: #66ff88; } .fc-float.res { font-size: 3.8cqw; }
+@keyframes fcFloat { from { opacity: 0; margin-top: 0; } 15% { opacity: 1; } to { opacity: 0; margin-top: -9cqw; } }
+
+/* guide arrow */
+.fc-arrow { left: 0; top: 0; width: 9cqw; height: 9cqw; margin: -4.5cqw 0 0 -4.5cqw; display: none; }
+.fc-arrow i { display: block; width: 100%; height: 100%; animation: fcBob .6s ease-in-out infinite alternate;
+  background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 2h16v16h9L20 38 3 18h9z' fill='%23ffd21a' stroke='%23000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@keyframes fcBob { to { transform: translateY(-2.4cqw); } }
+
+/* joystick */
+.fc-joy { left: 0; top: 0; width: 28cqw; height: 28cqw; margin: -14cqw 0 0 -14cqw; border-radius: 50%; display: none;
+  background: radial-gradient(circle, rgba(255,255,255,.08), rgba(255,255,255,.2)); box-shadow: inset 0 0 0 .7cqw rgba(255,255,255,.55); }
+.fc-joy i { position: absolute; left: 50%; top: 50%; width: 12cqw; height: 12cqw; margin: -6cqw 0 0 -6cqw; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #bfd9ee); box-shadow: 0 1cqw 2cqw rgba(0,0,0,.4); }
+.fc-joy.on { display: block; }
+
+.fc-rest { left: 50%; bottom: 5cqw; transform: translateX(-50%); display: none; pointer-events: auto; }
+.fc-rest.on { display: block; }
+.fc-hint { left: 0; right: 0; bottom: 18cqw; text-align: center; font-size: 5cqw; color: #fff; -webkit-text-stroke: .35cqw #000; paint-order: stroke fill;
+  display: none; animation: fcBob .7s ease-in-out infinite alternate; }
+.fc-hint.on { display: block; }
+.fc-alert { left: 0; right: 0; top: 62cqw; text-align: center; font-size: 6.4cqw; color: #ff5b4a; -webkit-text-stroke: .4cqw #000; paint-order: stroke fill;
+  opacity: 0; transition: opacity .3s; }
+.fc-alert.on { opacity: 1; animation: fcBlink .35s infinite alternate; }
+/* one summary chip instead of many freezing icons */
+.fc-cold { left: 50%; bottom: 31cqw; transform: translateX(-50%); display: none; padding: 1.4cqw 3.6cqw; border-radius: 99px; white-space: nowrap;
+  background: linear-gradient(90deg, rgba(30, 110, 210, .92), rgba(10, 40, 90, .92)); color: #fff; font-size: 4.2cqw; text-shadow: 0 2px 0 #000;
+  box-shadow: 0 0 0 .4cqw rgba(190, 230, 255, .7), 0 1cqw 3cqw rgba(0,0,0,.4); }
+.fc-cold.on { display: block; animation: fcBlink .45s infinite alternate; }
+#fc-ui:not(.play):not(.demo) .fc-cold { display: none; }

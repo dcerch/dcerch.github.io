@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  PULL THE PIN!: an original parody of the pin-pulling puzzles from mobile game ads, written for dom 95.
+  Every particle, character, backdrop and sound is drawn / synthesised in code. Not affiliated with any game studio.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#2a1a3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Pull the Pin!: tap or swipe the pins, mix water and lava, and get Barnaby the butler his gold. 36 levels.">
+  <title>Pull the Pin!</title>
+  <link rel="stylesheet" href="../kit.css">
+  <style>
+    #pp-safe { position: absolute; top: env(safe-area-inset-top); left: 0; width: 1px; height: 1px; pointer-events: none; visibility: hidden; }
+    .pp-pick { position: absolute; left: 0; right: 0; bottom: 5cqh; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 3cqw; padding: 0 4cqw; text-align: center; }
+    .pp-pick .ak-choices button { aspect-ratio: 4/5; }
+    .pp-pick .ak-sub { margin-top: -2cqw; background: rgba(20,14,30,.55); border-radius: 3cqw; padding: 1.2cqw 3cqw; }
+    .pp-pick .ak-mid { text-shadow: 0 .5cqw 0 rgba(0,0,0,.45), 0 0 2cqw rgba(0,0,0,.5); }
+  </style>
+</head>
+<body>
+  <script src="../kit.js"></script>
+  <script src="art.js"></script>
+  <script src="levels.js"></script>
+  <script src="rescue.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

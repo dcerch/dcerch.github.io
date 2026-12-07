@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  GATE RUNNER: an original parody of the math-gate squad runner seen in mobile game ads, for dom 95.
+  All code, geometry, textures (drawn on canvas at runtime) and sound (synthesised with WebAudio) are original.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1530">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="Gate Runner: steer your squad through the right math gates, grow an army and crush the boss.">
+  <title>Gate Runner</title>
+  <link rel="stylesheet" href="../kit.css">
+  <style>
+    #rn-hud { position: absolute; inset: 0; pointer-events: none; z-index: 3; font-family: var(--ak-font); }
+    #rn-hud.off { display: none; }
+    .rn-prog { position: absolute; left: 12cqw; right: 12cqw; top: 15cqw; height: 3.4cqw; border-radius: 99px; background: rgba(0,0,0,.5);
+      box-shadow: inset 0 0 0 .5cqw rgba(255,255,255,.25); }
+    .rn-prog i { position: absolute; left: .6cqw; top: .6cqw; bottom: .6cqw; width: 0; border-radius: 99px; background: linear-gradient(90deg, #39b6ff, #2c6dff); }
+    .rn-prog b { position: absolute; top: 50%; width: 7cqw; height: 7cqw; margin: -3.5cqw 0 0 -3.5cqw; border-radius: 50%; display: grid; place-items: center;
+      font-size: 3.8cqw; background: #1d4ed8; box-shadow: 0 0 0 .5cqw #fff, 0 .6cqw 1cqw rgba(0,0,0,.5); left: 0; }
+    .rn-prog s { position: absolute; right: -4cqw; top: 50%; width: 8cqw; height: 8cqw; margin-top: -4cqw; border-radius: 50%; display: grid; place-items: center;
+      font-size: 4.6cqw; text-decoration: none; background: #c81e1e; box-shadow: 0 0 0 .5cqw #fff, 0 .6cqw 1cqw rgba(0,0,0,.5); }
+    .rn-weap { position: absolute; left: 3cqw; top: 21cqw; padding: 1cqw 3cqw 1cqw 1.4cqw; border-radius: 99px; background: rgba(0,0,0,.5); font-size: 3.6cqw;
+      display: flex; align-items: center; gap: 1.4cqw; text-shadow: 0 2px 0 #000; }
+    .rn-weap em { font-style: normal; font-size: 5cqw; }
+    .rn-weap.pop { animation: rnPop .5s cubic-bezier(.2,1.8,.4,1); }
+    .rn-badge { position: absolute; left: 0; top: 0; padding: .6cqw 3cqw; border-radius: 99px; font: 900 6.4cqw/1.1 var(--ak-font); color: #fff;
+      background: linear-gradient(#4aa8ff, #1d5fe0); box-shadow: 0 0 0 .6cqw #fff, 0 1cqw 1.6cqw rgba(0,0,0,.45); text-shadow: 0 .4cqw 0 rgba(0,0,0,.4);
+      white-space: nowrap; will-change: transform; display: none; }
+    .rn-badge.red { background: linear-gradient(#ff5a5a, #c4161c); font-size: 5cqw; }
+    .rn-badge.bump { animation: rnBump .25s; }
+    .rn-boss { position: absolute; left: 8cqw; right: 8cqw; top: 21cqw; display: none; text-align: center; }
+    .rn-boss span { display: block; font-size: 4cqw; color: #ffd9d9; text-shadow: 0 2px 0 #000; margin-bottom: 1cqw; letter-spacing: .06em; }
+    .rn-boss div { position: relative; height: 4.6cqw; border-radius: 99px; background: rgba(0,0,0,.6); box-shadow: 0 0 0 .6cqw #fff; overflow: hidden; }
+    .rn-boss div i { position: absolute; inset: 0; width: 100%; background: linear-gradient(#ff6b5a, #c4161c); transition: width .12s; }
+    .rn-boss div b { position: absolute; inset: 0; font-size: 3.4cqw; line-height: 4.6cqw; text-shadow: 0 1px 0 #000; }
+    .rn-pop { position: absolute; left: 0; top: 0; font: 900 7cqw var(--ak-font); color: #6fd0ff; -webkit-text-stroke: .35cqw #001b44; paint-order: stroke fill;
+      white-space: nowrap; animation: rnRise 1s ease-out forwards; }
+    .rn-pop.bad { color: #ff5a5a; -webkit-text-stroke-color: #3a0000; }
+    .rn-pop.gold { color: #ffe14a; -webkit-text-stroke-color: #3a2400; font-size: 6cqw; }
+    .rn-hint { position: absolute; left: 0; right: 0; bottom: 18cqh; text-align: center; font: 900 5.4cqw var(--ak-font); color: #fff; -webkit-text-stroke: .3cqw #000;
+      paint-order: stroke fill; animation: rnFade 3s ease-in forwards; }
+    .rn-hint small { display: block; font-size: 3.6cqw; color: #ffe14a; }
+    @keyframes rnRise { from { transform: translate(-50%, 0) scale(.6); opacity: 0; } 15% { transform: translate(-50%, -3cqw) scale(1.15); opacity: 1; }
+      to { transform: translate(-50%, -16cqw) scale(1); opacity: 0; } }
+    @keyframes rnPop { from { transform: scale(1.6); } }
+    @keyframes rnBump { 50% { scale: 1.25; } }
+    @keyframes rnFade { 0%, 75% { opacity: 1; } to { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <script type="importmap">{ "imports": { "three": "../../../vendor/three/three.module.js" } }</script>
+  <script src="../kit.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

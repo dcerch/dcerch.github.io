@@ -1,0 +1,1 @@
+three.js r187 (https://threejs.org), MIT License (see LICENSE). Minified copies of build/three.module.js and build/three.core.js, unmodified otherwise. Used by the As Seen in Ads 3D games.

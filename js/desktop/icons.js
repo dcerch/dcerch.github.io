@@ -176,6 +176,34 @@ export const ICONS = {
     <path d="M4 26 L9 14 L14 26 Z M22 12 L26 4 L30 12 Z" fill="#1a7a2a" stroke="#0a400a"/>
     <circle cx="17" cy="11" r="2.5" fill="#e8b080" stroke="#000" shape-rendering="geometricPrecision"/><rect x="15" y="13" width="4" height="7" fill="#d82020" stroke="#000"/>
     <path d="M12 23 L22 19 M13 25 L23 21" stroke="#000" stroke-width="1.5"/>`),
+  adsfolder: svg(`
+    <path d="M2 8 L11 8 L13 10 L29 10 L29 27 L2 27 Z" fill="#ffd94a" stroke="#000"/>
+    <path d="M2 12 L29 12" stroke="#c9a400"/>
+    <rect x="12" y="15" width="15" height="9" rx="1" fill="#ffcc00" stroke="#000"/>
+    <path d="M14 22 L16 17 L18 22 M14.8 20.5 H17.2 M20 17 V22 H22 Q24.5 22 24.5 19.5 Q24.5 17 22 17 Z" fill="none" stroke="#000" stroke-width="1.2" shape-rendering="geometricPrecision"/>`),
+  pins: svg(`
+    <rect x="3" y="2" width="26" height="28" fill="#e8d2a8" stroke="#000"/>
+    <rect x="6" y="5" width="20" height="9" fill="#3a9cf0"/><rect x="7" y="6" width="6" height="2" fill="#bfe4ff"/>
+    <rect x="4" y="14" width="22" height="3" fill="#c8ccd4" stroke="#000"/><circle cx="27.5" cy="15.5" r="3" fill="none" stroke="#000" stroke-width="2.5" shape-rendering="geometricPrecision"/><circle cx="27.5" cy="15.5" r="3" fill="none" stroke="#c8ccd4" stroke-width="1.2" shape-rendering="geometricPrecision"/>
+    <rect x="6" y="20" width="20" height="8" fill="#ff7a12"/><path d="M6 21 h20" stroke="#ffd24a"/><circle cx="11" cy="24" r="1.2" fill="#ffd24a"/><circle cx="20" cy="25" r="1.2" fill="#ffd24a"/>`),
+  tower: svg(`
+    <rect x="9" y="6" width="14" height="24" fill="#9aa0ac" stroke="#000"/>
+    <path d="M9 6 V2 H12 V4 H14.5 V2 H17.5 V4 H20 V2 H23 V6" fill="#9aa0ac" stroke="#000"/>
+    <path d="M9 14 H23 M9 22 H23 M14 6 V14 M18 14 V22 M14 22 V30" stroke="#6a707c"/>
+    <rect x="1" y="10" width="13" height="8" rx="2" fill="#2fbf4a" stroke="#000"/><path d="M4 12 V16 M6 12 H8 V14 H6 V16 H8 M10 12 H12 V16 H10 Z" fill="none" stroke="#fff" stroke-width="1.2"/>
+    <path d="M24 28 L30 18 M26.5 22.5 L29.5 24.5" stroke="#000" stroke-width="3" shape-rendering="geometricPrecision"/><path d="M24 28 L30 18" stroke="#e0e6f0" stroke-width="1.4" shape-rendering="geometricPrecision"/><path d="M26.5 22.5 L29.5 24.5" stroke="#d8a020" stroke-width="1.4" shape-rendering="geometricPrecision"/>`),
+  runner: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#1a2440"/>
+    <path d="M11 4 H21 L31 32 H1 Z" fill="#5a6274"/><path d="M16 5 V31" stroke="#ffd24a" stroke-dasharray="3 3"/>
+    <rect x="3" y="10" width="12" height="8" fill="#2a8cff" stroke="#000" opacity=".9"/><rect x="17" y="10" width="12" height="8" fill="#ff3a3a" stroke="#000" opacity=".9"/>
+    <path d="M7 14 H11 M9 12 V16 M21 12 L25 16 M25 12 L21 16" stroke="#fff" stroke-width="1.5"/>
+    <g fill="#2a8cff" stroke="#000"><circle cx="12" cy="25" r="2"/><circle cx="16" cy="24" r="2"/><circle cx="20" cy="25" r="2"/><circle cx="14" cy="28" r="2"/><circle cx="18" cy="28" r="2"/></g>`),
+  frost: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#1c3354"/>
+    <path d="M0 22 Q16 16 32 22 V32 H0 Z" fill="#e8f2ff"/>
+    <rect x="11" y="13" width="10" height="13" fill="#3a3a42" stroke="#000"/><rect x="10" y="11" width="12" height="3" fill="#55555f" stroke="#000"/>
+    <path d="M16 23 Q12 20 14 16 Q15 18 16 17 Q16 14 18 13 Q17 17 19 18 Q20 21 16 23 Z" fill="#ff7a12" stroke="#7a2a00" shape-rendering="geometricPrecision"/><path d="M16 22 Q14.5 20 16 18.5 Q17.5 20 16 22 Z" fill="#ffd24a"/>
+    <g fill="#fff"><rect x="4" y="4" width="1" height="1"/><rect x="26" y="7" width="1" height="1"/><rect x="7" y="12" width="1" height="1"/><rect x="24" y="2" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/></g>`),
   gridiron: svg(`
     <rect x="1" y="1" width="30" height="30" fill="#2f8f3a" stroke="#000"/>
     <path d="M1 9h30M1 17h30M1 25h30" stroke="#e8e8e8"/>

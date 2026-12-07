@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#3a1d6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="Power Tower: drag Sir Bram into rooms with smaller numbers, absorb their power and climb the tower. An original parody of the number-tower puzzles from mobile game ads.">
+<title>Power Tower</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+  #ak-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .pt-ui { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .pt-info { position: absolute; top: 15cqw; left: 0; right: 0; display: flex; justify-content: center; gap: 2cqw; flex-wrap: wrap; padding: 0 3cqw; }
+  .pt-pill { font: 800 3.5cqw/1 system-ui, "Segoe UI", sans-serif; color: #fff; background: rgba(20, 12, 40, .62); border: .5cqw solid rgba(255, 255, 255, .25);
+    border-radius: 99px; padding: 1.4cqw 3cqw; white-space: nowrap; text-shadow: 0 .3cqw 0 rgba(0, 0, 0, .5); }
+  .pt-pill:empty { display: none; }
+  .pt-ui b.y { color: #ffd23a; } .pt-ui b.g { color: #5dff7a; } .pt-ui b.p { color: #d9a6ff; }
+  .pt-tip { position: absolute; top: 24cqw; left: 5cqw; right: 5cqw; font: 700 3.7cqw/1.3 system-ui, "Segoe UI", sans-serif; color: #fff; text-align: center;
+    background: linear-gradient(#4b2a8c, #2c1659); border: .7cqw solid #ffd23a; border-radius: 3cqw; padding: 2.2cqw 3.2cqw; box-shadow: 0 1cqw 0 rgba(0, 0, 0, .35);
+    opacity: 0; transform: translateY(-2cqw) scale(.96); transition: opacity .3s, transform .3s; }
+  .pt-tip.on { opacity: 1; transform: none; }
+  .pt-tip b { color: #ffd23a; }
+</style>
+</head>
+<body>
+<script src="../kit.js"></script>
+<script src="levels.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
