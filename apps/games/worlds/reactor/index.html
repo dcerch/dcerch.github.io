@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  ICHOR REACTOR ONE: an original Oneshot World for dom 95.
+  A walkable 3D take on one of my tabletop oneshots, with first-person, third-person and aerial views.
+  Inspired by a classic reactor-raid opening; the names, story text, characters, models and art are original.
+  Built with three.js (vendored in this repo). Textures are drawn on canvas and sounds are synthesised with WebAudio.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08110e">
+  <meta name="description" content="Ichor Reactor One: walk a tabletop oneshot in 3D. Ride a stolen train into a reactor, plant the charges and get out before it blows.">
+  <title>Ichor Reactor One · Oneshot Worlds</title>
+  <link rel="stylesheet" href="../engine/worlds.css">
+  <script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.js","three/addons/":"../../../vendor/three/addons/"}}</script>
+</head>
+<body data-mode="first">
+  <section class="ow-intro" aria-label="Title">
+    <div class="ow-intro-card">
+      <div class="ow-kick">Oneshot Worlds · No. 1</div>
+      <h1>Ichor Reactor One</h1>
+      <div class="ow-premise"></div>
+      <div class="ow-go">
+        <button class="pri" data-go="ride">Ride in on the train</button>
+        <button data-go="skip">Start on the platform</button>
+      </div>
+      <p class="ow-small">First-person, third-person and aerial views · press <kbd>J</kbd> for the journal: read-aloud text, stat blocks, dice and fast travel for the DM.</p>
+    </div>
+  </section>
+  <div class="ow-memory" aria-hidden="true"><p>snow</p><p>a water tower</p><p>someone calling your name</p></div>
+  <noscript><p style="color:#fff;padding:2em">This world needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

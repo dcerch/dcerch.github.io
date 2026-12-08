@@ -25,6 +25,7 @@ export const SOFTWARE = [
   { open: "tower", title: "Power Tower", glyph: "🗡️", color: "#6a3ab0", color2: "#24104a", c35: "Games", c39: "Fun & Games", info: "Climb the tower one smaller number at a time, as seen in the ads." },
   { open: "runner", title: "Gate Runner", glyph: "🔫", color: "#1f6fe0", color2: "#0a2050", c35: "Games", c39: "Fun & Games", info: "Pick the right math gates and grow your squad. The ad game, actually playable." },
   { open: "frost", title: "Frost Camp", glyph: "🔥", color: "#2a6aa8", color2: "#0a2040", c35: "Games", c39: "Fun & Games", info: "Keep the furnace burning or everyone freezes. A survival camp from the ads." },
+  { open: "reactor", title: "Ichor Reactor One", glyph: "⚡", color: "#1f8f6a", color2: "#062018", c35: "Games", c39: "Fun & Games", info: "A tabletop oneshot you can walk through in 3D: raid a reactor in first person, third person or from above." },
   { open: "app-kojima", title: "Kojima Names", glyph: "📦", color: "#4a5a3a", color2: "#1a2010", c35: "Games", c39: "Fun & Games", info: "A codec-style generator that forges your true Kojima codename." },
   { open: "app-lostatsea", title: "Lost at Sea", glyph: "🛟", color: "#0a5a8a", color2: "#022a40", c35: "Games", c39: "Fun & Games", info: "Stranded! Rank 15 salvaged items before the clock runs out." },
   { open: "app-everybodyisjohn", title: "Everybody is John", glyph: "🎲", color: "#6a2a6a", color2: "#2a0a2a", c35: "Games", c39: "Fun & Games", info: "A companion app for the tabletop RPG where every player is a voice in John's head." },

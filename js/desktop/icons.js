@@ -181,6 +181,19 @@ export const ICONS = {
     <path d="M2 12 L29 12" stroke="#c9a400"/>
     <rect x="12" y="15" width="15" height="9" rx="1" fill="#ffcc00" stroke="#000"/>
     <path d="M14 22 L16 17 L18 22 M14.8 20.5 H17.2 M20 17 V22 H22 Q24.5 22 24.5 19.5 Q24.5 17 22 17 Z" fill="none" stroke="#000" stroke-width="1.2" shape-rendering="geometricPrecision"/>`),
+  worldsfolder: svg(`
+    <path d="M2 8 L11 8 L13 10 L29 10 L29 27 L2 27 Z" fill="#ffd94a" stroke="#000"/>
+    <path d="M2 12 L29 12" stroke="#c9a400"/>
+    <path d="M20 13 L26 16.5 L26 23.5 L20 27 L14 23.5 L14 16.5 Z" fill="#2fd39a" stroke="#000"/>
+    <path d="M20 13 L23 20 L17 20 Z M14 16.5 L17 20 M26 16.5 L23 20 M17 20 L20 27 L23 20" fill="#7affd0" stroke="#0a3a2a" stroke-width="0.8" shape-rendering="geometricPrecision"/>`),
+  reactor: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#0a1512"/>
+    <rect x="5" y="4" width="3" height="10" fill="#4a5458" stroke="#000"/><rect x="24" y="4" width="3" height="10" fill="#4a5458" stroke="#000"/>
+    <rect x="5" y="5" width="3" height="1" fill="#3cf0a8"/><rect x="24" y="5" width="3" height="1" fill="#3cf0a8"/>
+    <path d="M3 30 V14 Q16 9 29 14 V30 Z" fill="#3a4246" stroke="#000"/>
+    <path d="M8 15 V30 M13 13 V30 M19 13 V30 M24 15 V30" stroke="#3cf0a8" stroke-width="0.8"/>
+    <rect x="13" y="23" width="6" height="7" fill="#04140d" stroke="#000"/><rect x="14" y="24" width="4" height="1" fill="#3cf0a8"/>
+    <rect x="0" y="27" width="32" height="2" fill="#6a757b"/>`),
   pins: svg(`
     <rect x="3" y="2" width="26" height="28" fill="#e8d2a8" stroke="#000"/>
     <rect x="6" y="5" width="20" height="9" fill="#3a9cf0"/><rect x="7" y="6" width="6" height="2" fill="#bfe4ff"/>
