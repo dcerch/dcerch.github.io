@@ -194,6 +194,14 @@ export const ICONS = {
     <path d="M8 15 V30 M13 13 V30 M19 13 V30 M24 15 V30" stroke="#3cf0a8" stroke-width="0.8"/>
     <rect x="13" y="23" width="6" height="7" fill="#04140d" stroke="#000"/><rect x="14" y="24" width="4" height="1" fill="#3cf0a8"/>
     <rect x="0" y="27" width="32" height="2" fill="#6a757b"/>`),
+  worldonfire: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#2a0e08"/>
+    <rect x="0" y="0" width="32" height="12" fill="#5a1a0c"/>
+    <circle cx="23" cy="8" r="3" fill="#ffb04a"/>
+    <path d="M0 24 L7 15 L11 19 L16 11 L22 20 L26 17 L32 23 V32 H0 Z" fill="#4a2a1c" stroke="#000"/>
+    <path d="M14 13 L16 11 L18 13 Z" fill="#ff6a1a"/>
+    <path d="M0 28 Q8 25 16 28 T32 28 V32 H0 Z" fill="#1a2224"/>
+    <path d="M9 9 Q7 6 9 4 Q9 6 11 6 Q11 3 13 2 Q12 5 14 6 Q15 9 12 10 Z" fill="#ff7a12" stroke="#7a2a00" stroke-width="0.6" shape-rendering="geometricPrecision"/>`),
   pins: svg(`
     <rect x="3" y="2" width="26" height="28" fill="#e8d2a8" stroke="#000"/>
     <rect x="6" y="5" width="20" height="9" fill="#3a9cf0"/><rect x="7" y="6" width="6" height="2" fill="#bfe4ff"/>

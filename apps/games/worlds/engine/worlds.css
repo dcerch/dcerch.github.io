@@ -155,4 +155,18 @@ button.pri { background: var(--ow-acc); border-color: var(--ow-acc); color: #041
 .ow-memory.show p:nth-child(2) { animation-delay: 0.9s; } .ow-memory.show p:nth-child(3) { animation-delay: 1.8s; }
 @keyframes ow-mem { 0% { opacity: 0; transform: scale(1.2); filter: blur(6px); } 30% { opacity: 1; transform: none; filter: none; } 80% { opacity: 0.8; } 100% { opacity: 0; } }
 body.embed .ow-hint { font-size: 11px; }
+/* World on Fire: ember palette and the hero picker */
+body.ow-fire { --ow-acc: #ff9a4a; --ow-line: rgba(255, 170, 120, 0.18); }
+body.ow-fire .ow-intro h1 { background: linear-gradient(180deg, #fff, #ffb07a); -webkit-background-clip: text; background-clip: text; }
+body.ow-fire .ow-read { background: rgba(255, 140, 70, 0.07); }
+body.ow-fire .ow-journal nav button.on { background: rgba(255, 140, 70, 0.16); }
+body.ow-fire .ow-intro-card { width: min(720px, 100%); max-height: 92vh; overflow: auto; }
+.ow-pickh { margin: 16px 0 8px; font: 700 11px/1 var(--ow-font); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ow-mute); }
+.ow-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.ow-pick button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px; border: 1px solid var(--ow-line); border-radius: 12px; background: rgba(255, 255, 255, 0.04); text-align: left; }
+.ow-pick button:hover { border-color: var(--ow-acc); background: rgba(255, 140, 70, 0.1); }
+.ow-pick i { width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.4); }
+.ow-pick b { font-size: 13px; line-height: 1.15; }
+.ow-pick small { color: var(--ow-mute); font-size: 11px; }
+@media (max-width: 640px) { .ow-pick { grid-template-columns: repeat(2, 1fr); } }
 body:has(.ow-intro:not(.gone)) .ow-hud, body:has(.ow-intro:not(.gone)) .ow-labels { display: none; }

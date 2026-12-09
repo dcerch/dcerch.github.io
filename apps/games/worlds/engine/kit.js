@@ -1,6 +1,6 @@
-// Shared materials, textures and helpers for Ichor Reactor One.
-import { THREE } from "../engine/engine.js";
-import { PAINT, canvas, tex, windows, label, softDot, rng } from "../engine/tex.js";
+// Shared materials, textures and helpers for Oneshot Worlds: rooms, walls, railings, signs, doors, lamps and particles.
+import { THREE } from "./engine.js";
+import { PAINT, canvas, tex, windows, label, softDot, rng } from "./tex.js";
 
 export function makeKit(W) {
   const B = W.B;

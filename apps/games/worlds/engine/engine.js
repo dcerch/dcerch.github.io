@@ -141,7 +141,7 @@ export class World {
     this.composer.addPass(new OutputPass());
 
     this.orbit = new OrbitControls(this.camera, this.canvas);
-    this.orbit.enabled = false; this.orbit.enableDamping = true; this.orbit.maxPolarAngle = Math.PI * 0.47; this.orbit.minDistance = 8; this.orbit.maxDistance = 260;
+    this.orbit.enabled = false; this.orbit.enableDamping = true; this.orbit.maxPolarAngle = Math.PI * 0.47; this.orbit.minDistance = 8; this.orbit.maxDistance = opts.aerialMax ?? 260;
     this.orbit.screenSpacePanning = false;
     this.blend = null;
 
@@ -174,11 +174,17 @@ export class World {
   actor(fig, x, y, z, yaw = 0) { fig.root.position.set(x, y, z); fig.root.rotation.y = yaw; this.scene.add(fig.root); this.actors.push(fig); return fig; }
   follower(fig, name) { fig.name = name; this.scene.add(fig.root); this.followers.push(fig); return fig; }
   hideTag(tag, hidden) { (this.tagged[tag] || []).forEach((m) => (m.visible = !hidden)); }
+  setPlayer(fig) {
+    if (this.player) this.scene.remove(this.player.root);
+    this.player = fig; this.scene.add(fig.root);
+    fig.root.position.copy(this.P.pos); fig.root.rotation.y = this.P.yaw;
+    fig.root.visible = this.mode !== "first";
+  }
   setShadowSpan(s) { const c = this.sun.shadow.camera; c.left = c.bottom = -s; c.right = c.top = s; c.near = 1; c.far = 400; c.updateProjectionMatrix(); }
 
   // ---------------------------------------------------------------- physics
   groundAt(x, z, maxY) {
-    const r = this.P.r * 0.8; let g = -Infinity;
+    const r = this.P.r * 0.8; let g = this.terrain ? this.terrain.h(x, z) : -Infinity;
     for (const c of this.colliders) {
       if (!c.on || c.y1 > maxY + 1e-4 || c.y1 <= g) continue;
       if (x + r > c.x0 && x - r < c.x1 && z + r > c.z0 && z - r < c.z1) g = c.y1;
@@ -196,7 +202,12 @@ export class World {
   moveAxis(ax, d) {
     if (!d) return;
     const P = this.P, p = P.pos, r = P.r;
+    const T = this.terrain, before = p[ax], th0 = T ? T.h(p.x, p.z) : 0;
     p[ax] += d;
+    if (T) { // cliffs and deep water stop you when you're on the terrain itself; gentle slopes don't
+      const th = T.h(p.x, p.z), onTerrain = p.y <= th0 + 0.3;
+      if ((onTerrain && th < (T.deep ?? -1.1) && th < th0) || (th - th0 > Math.abs(d) * (T.maxSlope ?? 1.5) && th > p.y + 0.2)) { p[ax] = before; P.vel[ax] = 0; return; }
+    }
     const lo = p.y + P.step, hi = p.y + P.h;
     for (const c of this.colliders) {
       if (!c.on || c.y1 <= lo || c.y0 >= hi) continue;
@@ -302,14 +313,14 @@ export class World {
     this.$views.forEach((b) => b.classList.toggle("on", b.dataset.m === m));
     const aerial = m === "aerial";
     (this.opts.cutaway || []).forEach((t) => this.hideTag(t, aerial));
-    this.setShadowSpan(aerial ? 140 : 42);
+    this.setShadowSpan(aerial ? this.opts.aerialShadow ?? 140 : 42);
     this.sun.shadow.mapSize.set(aerial ? 4096 : 2048, aerial ? 4096 : 2048);
     if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; }
     this.scene.fog.density = aerial ? this.fogDensity * 0.45 : this.fogDensity;
     if (aerial) {
       if (document.pointerLockElement) document.exitPointerLock();
       this.orbit.target.copy(this.P.pos);
-      const off = this.aerialOffset || new V3(-34, 46, 38);
+      const off = this.aerialOffset || new V3(...(this.opts.aerialOffset || [-34, 46, 38]));
       this.startBlend(this.P.pos.clone().add(off), this.P.pos.clone());
       this.camera.fov = 45;
     } else {
@@ -350,7 +361,7 @@ export class World {
     else if (this.mode === "aerial") {
       if (this.blend) {
         const b = this.blend;
-        if (!b.pos) { this.orbit.target.copy(this.P.pos); b.look = this.P.pos.clone(); b.pos = this.P.pos.clone().add(this.aerialOffset || new V3(-34, 46, 38)); }
+        if (!b.pos) { this.orbit.target.copy(this.P.pos); b.look = this.P.pos.clone(); b.pos = this.P.pos.clone().add(this.aerialOffset || new V3(...(this.opts.aerialOffset || [-34, 46, 38]))); }
         b.t = Math.min(1, b.t + dt / 0.9); const k = ease(b.t);
         cam.position.lerpVectors(b.p0, b.pos, k);
         const m = new THREE.Matrix4().lookAt(b.pos, b.look, cam.up); const q = new THREE.Quaternion().setFromRotationMatrix(m);
@@ -398,7 +409,7 @@ export class World {
     let yaw = P.yaw;
     if (this.mode === "aerial") { const d = new V3().subVectors(this.orbit.target, this.camera.position); yaw = Math.atan2(-d.x, -d.z); }
     const run = K.has("ShiftLeft") || K.has("ShiftRight") || Math.hypot(this.joy.x, this.joy.y) > 0.92;
-    const speed = (run ? 7.2 : 4.2) * mag;
+    const speed = (run ? this.opts.run ?? 7.2 : this.opts.walk ?? 4.2) * mag;
     let wx = 0, wz = 0;
     if (mag > 0.01) {
       const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
@@ -479,7 +490,7 @@ export class World {
     for (const el of this.$labels.children) {
       const o = el._o; const ip = o.getPos ? o.getPos() : o.pos;
       v.set(ip.x, ip.y + (o.ly ?? 1.8), ip.z).project(this.camera);
-      const show = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && !o.hidden && !(o.done && !o.zone);
+      const show = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1 && !o.hidden && !(o.done && !o.zone) && (o.zone || !this.opts.labelRange || this.camera.position.distanceTo(ip) < this.opts.labelRange);
       el.style.display = show ? "" : "none";
       if (show) el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h}px) translate(-50%,-100%)`;
     }

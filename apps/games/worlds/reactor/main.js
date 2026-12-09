@@ -3,7 +3,7 @@
 // everything you see is drawn in code (three.js + canvas) and every sound is synthesised.
 import { World, THREE } from "../engine/engine.js";
 import { humanoid, hound, drone, plow, warden } from "../engine/figures.js";
-import { makeKit } from "./kit.js";
+import { makeKit } from "../engine/kit.js";
 import { buildPlaces } from "./places.js";
 import { PREMISE, PARTY, FOES, ZONES, ENCOUNTERS } from "./story.js";
 
