@@ -9,6 +9,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { marker } from "./figures.js";
 import { Sound } from "./sound.js";
+import { VoxWorld } from "./voxel.js";
 
 export { THREE };
 const V3 = THREE.Vector3;
@@ -33,6 +34,7 @@ class Builder {
     if (x0 > x1) [x0, x1] = [x1, x0];
     if (y0 > y1) [y0, y1] = [y1, y0];
     if (z0 > z1) [z0, z1] = [z1, z0];
+    if (this.w.vox && !o.smooth && !mat.userData.smooth) { this.w.vox.box(x0, y0, z0, x1, y1, z1, mat, o); return o.solid !== false ? this.w.addCollider(x0, y0, z0, x1, y1, z1, o.tag) : undefined; }
     const L = this.list(mat, o.tag), s = o.s || mat.userData.s || 2;
     const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0;
     const F = [
@@ -58,10 +60,15 @@ class Builder {
     if (o.solid !== false) return this.w.addCollider(x0, y0, z0, x1, y1, z1, o.tag);
   }
   // Any geometry, transformed and merged into the static batch.
-  geo(geometry, mat, { pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], tag, solid = false } = {}) {
+  geo(geometry, mat, { pos = [0, 0, 0], rot = [0, 0, 0], scale = [1, 1, 1], tag, solid = false, smooth = false, vs } = {}) {
     const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
     const m = new THREE.Matrix4().compose(new V3(...pos), new THREE.Quaternion().setFromEuler(new THREE.Euler(...rot)), new V3(...scale));
     g.applyMatrix4(m);
+    if (this.w.vox && !smooth && !mat.userData.smooth) {
+      this.w.vox.geo(g, mat, { tag, vs });
+      if (solid) { g.computeBoundingBox(); const b = g.boundingBox; this.w.addCollider(b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z, tag); }
+      g.dispose(); return;
+    }
     const L = this.list(mat, tag);
     L.pos.push(...g.attributes.position.array); L.nor.push(...g.attributes.normal.array);
     if (g.attributes.uv) L.uv.push(...g.attributes.uv.array); else L.uv.push(...new Array((g.attributes.position.count) * 2).fill(0));
@@ -75,7 +82,7 @@ class Builder {
     if (axis === "y") { pos = [x, y0 + h / 2, z]; rot = [0, 0, 0]; }
     else if (axis === "x") { pos = [x + h / 2, y0, z]; rot = [0, 0, Math.PI / 2]; }
     else { pos = [x, y0, z + h / 2]; rot = [Math.PI / 2, 0, 0]; }
-    this.geo(geo, mat, { pos, rot, tag: o.tag, solid: o.solid });
+    this.geo(geo, mat, { pos, rot, tag: o.tag, solid: o.solid, smooth: o.smooth, vs: o.vs });
     geo.dispose();
   }
   finish() {
@@ -113,7 +120,7 @@ export class World {
     this.crumbs = [];
 
     const R = (this.renderer = new THREE.WebGLRenderer({ antialias: this.quality === "high", powerPreference: "high-performance" }));
-    R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+    R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.2;
     R.shadowMap.enabled = this.quality === "high"; R.shadowMap.type = THREE.PCFShadowMap;
     R.setPixelRatio(Math.min(devicePixelRatio, this.quality === "high" ? 1.75 : 1));
     this.canvas = R.domElement; this.canvas.className = "ow-canvas";
@@ -123,6 +130,7 @@ export class World {
     this.camera = new THREE.PerspectiveCamera(72, 1, 0.05, 2200);
     this.scene.add(this.camera);
     this.B = new Builder(this);
+    this.vox = opts.voxel === false ? null : new VoxWorld(this);
 
     this.hemi = new THREE.HemisphereLight(0x9fb6c8, 0x2a2018, 0.6); this.scene.add(this.hemi);
     this.sun = new THREE.DirectionalLight(0xb8c8ff, 0.9);
@@ -173,7 +181,7 @@ export class World {
   every(fn) { this.updaters.push(fn); }
   actor(fig, x, y, z, yaw = 0) { fig.root.position.set(x, y, z); fig.root.rotation.y = yaw; this.scene.add(fig.root); this.actors.push(fig); return fig; }
   follower(fig, name) { fig.name = name; this.scene.add(fig.root); this.followers.push(fig); return fig; }
-  hideTag(tag, hidden) { (this.tagged[tag] || []).forEach((m) => (m.visible = !hidden)); }
+  hideTag(tag, hidden) { (this.tagged[tag] || []).forEach((m) => (m.visible = !hidden)); if (this.vox) this.vox.setTagHidden(tag, hidden); }
   setPlayer(fig) {
     if (this.player) this.scene.remove(this.player.root);
     this.player = fig; this.scene.add(fig.root);
@@ -206,7 +214,8 @@ export class World {
     p[ax] += d;
     if (T) { // cliffs and deep water stop you when you're on the terrain itself; gentle slopes don't
       const th = T.h(p.x, p.z), onTerrain = p.y <= th0 + 0.3;
-      if ((onTerrain && th < (T.deep ?? -1.1) && th < th0) || (th - th0 > Math.abs(d) * (T.maxSlope ?? 1.5) && th > p.y + 0.2)) { p[ax] = before; P.vel[ax] = 0; return; }
+      const cliff = T.stepUp != null ? th - p.y > T.stepUp : th - th0 > Math.abs(d) * (T.maxSlope ?? 1.5) && th > p.y + 0.2;
+      if ((onTerrain && th < (T.deep ?? -1.1) && th < th0) || cliff) { p[ax] = before; P.vel[ax] = 0; return; }
     }
     const lo = p.y + P.step, hi = p.y + P.h;
     for (const c of this.colliders) {
@@ -244,6 +253,17 @@ export class World {
       this.toast(this.opts.fallText || "You catch a railing just in time.");
       this.resetCrumbs();
     }
+  }
+  // March a ray through the voxel grids and terrain; returns the distance to the first solid cell.
+  voxRay(o, d, max) {
+    if (!this.vox && !this.terrain) return max;
+    const grids = this.vox ? [...this.vox.grids.values()].filter((g) => g.vs <= 1) : [];
+    for (let t = 0.4; t < max; t += 0.2) {
+      const x = o.x + d.x * t, y = o.y + d.y * t, z = o.z + d.z * t;
+      if (this.terrain && y < this.terrain.h(x, z) + 0.2) return t;
+      for (const G of grids) if (G.get(Math.floor(x / G.vs), Math.floor(y / G.vs), Math.floor(z / G.vs))) return t;
+    }
+    return max;
   }
   rayDist(o, d, max) {
     let best = max;
@@ -349,7 +369,7 @@ export class World {
     } else if (m === "third") {
       const tgt = new V3(P.pos.x, P.pos.y + 1.55 - P.lift, P.pos.z);
       const dir = new V3(Math.sin(P.yaw) * Math.cos(P.pitch), -Math.sin(P.pitch), Math.cos(P.yaw) * Math.cos(P.pitch));
-      const dist = this.rayDist(tgt, dir, this.tpDist);
+      const dist = Math.min(this.rayDist(tgt, dir, this.tpDist), this.voxRay(tgt, dir, this.tpDist));
       out.pos.copy(tgt).addScaledVector(dir, Math.max(0.6, dist - 0.25));
       out.quat.setFromEuler(new THREE.Euler(P.pitch, P.yaw, 0, "YXZ"));
     }
@@ -509,6 +529,7 @@ export class World {
     }
     for (const a of this.actors) a.anim && a.anim(dt, a.speed || 0);
     for (const u of this.updaters) u(dt, this.time);
+    if (this.vox) this.vox.update(dt);
     this.updateLights(dt);
     this.updateCamera(dt);
     this.updateLabels();
@@ -518,6 +539,13 @@ export class World {
   start() {
     this.B.finish();
     this.last = performance.now();
+    const card = document.querySelector(".ow-intro-card");
+    let bar = null;
+    if (card && this.vox) { bar = document.createElement("div"); bar.className = "ow-loadbar"; bar.innerHTML = "<i></i><span>Building the voxel world…</span>"; card.appendChild(bar); document.body.classList.add("ow-loading"); }
+    const progress = (p) => { if (bar) bar.firstChild.style.width = Math.round(p * 100) + "%"; this.opts.onProgress && this.opts.onProgress(p); };
+    const ready = () => { document.body.classList.remove("ow-loading"); if (bar) bar.remove(); this.opts.onReady && this.opts.onReady(); };
+    if (this.vox) this.vox.build(progress).then(ready);
+    else setTimeout(ready, 0);
     this.buildLabels();
     this.setMode(this.touch ? "third" : "first", true);
     this.loop();

@@ -202,6 +202,36 @@ export const ICONS = {
     <path d="M14 13 L16 11 L18 13 Z" fill="#ff6a1a"/>
     <path d="M0 28 Q8 25 16 28 T32 28 V32 H0 Z" fill="#1a2224"/>
     <path d="M9 9 Q7 6 9 4 Q9 6 11 6 Q11 3 13 2 Q12 5 14 6 Q15 9 12 10 Z" fill="#ff7a12" stroke="#7a2a00" stroke-width="0.6" shape-rendering="geometricPrecision"/>`),
+  lanternrow: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#120814"/>
+    <rect x="0" y="10" width="9" height="22" fill="#3a2a30" stroke="#000"/><rect x="23" y="8" width="9" height="24" fill="#2a2a3a" stroke="#000"/>
+    <rect x="1" y="13" width="7" height="2" fill="#ff3aa8"/><rect x="24" y="12" width="7" height="2" fill="#3af0ff"/><rect x="24" y="18" width="7" height="1" fill="#ffb03a"/>
+    <path d="M0 5 Q16 11 32 5" fill="none" stroke="#000"/>
+    <rect x="6" y="6" width="3" height="4" fill="#ff3a3a" stroke="#000"/><rect x="14" y="8" width="3" height="4" fill="#ffb03a" stroke="#000"/><rect x="22" y="6" width="3" height="4" fill="#ff3aa8" stroke="#000"/>
+    <rect x="9" y="26" width="14" height="6" fill="#2a2228"/><rect x="13" y="18" width="6" height="8" fill="#ff5ab8" stroke="#000"/><path d="M13 18 L16 14 L19 18 Z" fill="#ff9ad8" stroke="#000"/>`),
+  pitchblack: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#07080c"/>
+    <circle cx="25" cy="6" r="3" fill="#d8e0f0"/>
+    <path d="M0 18 L10 18 L10 6 L22 6 L22 18 L32 18 V32 H0 Z" fill="#2a2c34" stroke="#000"/>
+    <path d="M9 7 L16 1 L23 7 Z" fill="#3a3c44" stroke="#000"/>
+    <rect x="17" y="10" width="3" height="3" fill="#ff4a2a"/><rect x="12" y="10" width="3" height="3" fill="#111"/>
+    <rect x="13" y="24" width="2" height="7" fill="#5a3a1a" stroke="#000"/><path d="M12 24 Q14 18 16 24 Z" fill="#ffb050" stroke="#7a3a00" stroke-width="0.6" shape-rendering="geometricPrecision"/>`),
+  sanctuary: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#8e969e"/>
+    <path d="M0 16 L8 8 L14 8 L14 4 L18 4 L18 8 L24 8 L32 16 V22 H0 Z" fill="#6a6a72" stroke="#000"/>
+    <rect x="10" y="11" width="2" height="3" fill="#bfe8ff"/><rect x="20" y="11" width="2" height="3" fill="#bfe8ff"/>
+    <path d="M0 22 H32 V32 H0 Z" fill="#3a4a52"/><path d="M0 25 Q8 23 16 25 T32 25" fill="none" stroke="#8a9aa0"/>
+    <path d="M14 30 V20 Q14 15 18 15 Q22 15 22 20 V30 L20 28 L18 30 L16 28 Z" fill="#9ad8ff" fill-opacity="0.75" stroke="#2a5a7a" stroke-width="0.6" shape-rendering="geometricPrecision"/>
+    <rect x="16" y="19" width="1" height="2" fill="#2a5a7a"/><rect x="19" y="19" width="1" height="2" fill="#2a5a7a"/>`),
+  playground: svg(`
+    <rect x="0" y="0" width="32" height="32" fill="#8ac8f0"/>
+    <rect x="0" y="24" width="32" height="8" fill="#e8d0a0"/><rect x="0" y="25" width="32" height="1" fill="#d83a3a"/>
+    <ellipse cx="16" cy="15" rx="8" ry="9" fill="#fff" stroke="#000" shape-rendering="geometricPrecision"/>
+    <rect x="13" y="2" width="6" height="4" fill="#d83a3a" stroke="#000"/>
+    <rect x="12" y="9" width="2" height="2" fill="#000"/><rect x="18" y="9" width="2" height="2" fill="#000"/>
+    <path d="M14 12 L16 15 L18 12 Z" fill="#f0c83a" stroke="#000"/>
+    <rect x="15" y="23" width="2" height="3" fill="#f0c83a" stroke="#000"/>
+    <rect x="3" y="20" width="3" height="5" fill="#f08a3a" stroke="#000"/><rect x="26" y="20" width="3" height="5" fill="#f08a3a" stroke="#000"/>`),
   pins: svg(`
     <rect x="3" y="2" width="26" height="28" fill="#e8d2a8" stroke="#000"/>
     <rect x="6" y="5" width="20" height="9" fill="#3a9cf0"/><rect x="7" y="6" width="6" height="2" fill="#bfe4ff"/>

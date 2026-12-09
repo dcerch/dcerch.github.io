@@ -1,0 +1,31 @@
+<!doctype html>
+<!--
+  PLAYGROUND RULES: an original Oneshot World for dom 95, built in voxels.
+  Six children's games on a hidden island, a dormitory of bunk beds and a jar of money that fills every time someone loses.
+  Inspired by one of my tabletop oneshots; the names, writing, characters, models and art are original.
+  Built with three.js (vendored in this repo). Voxels, textures and lights are generated in code; sounds are synthesised.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#e8508a">
+  <meta name="description" content="Playground Rules: four hundred desperate players, six deadly children's games and forty million dollars. Play Stop & Go and the Skylight Bridge for real.">
+  <title>Playground Rules · Oneshot Worlds</title>
+  <link rel="stylesheet" href="../engine/worlds.css">
+  <script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.js","three/addons/":"../../../vendor/three/addons/"}}</script>
+</head>
+<body data-mode="first" class="ow-play">
+  <section class="ow-intro" aria-label="Title">
+    <div class="ow-intro-card">
+      <div class="ow-kick">Oneshot Worlds · No. 6</div>
+      <h1>Playground Rules</h1>
+      <div class="ow-premise"></div>
+      <div class="ow-go"><button class="pri" data-go="wake">Wake up</button></div>
+      <p class="ow-small">Bring your own characters. Stop &amp; Go and the Skylight Bridge are playable. First-person, third-person and aerial views · press <kbd>J</kbd> for the journal: games, rules, dice and fast travel.</p>
+    </div>
+  </section>
+  <noscript><p style="color:#fff;padding:2em">This world needs JavaScript and WebGL.</p></noscript>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

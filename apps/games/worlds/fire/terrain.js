@@ -1,6 +1,7 @@
 // The world map of World on Fire as one heightfield: the Stone Kingdoms continent, the Cinder Empire's islands,
 // the polar ice and the wind temple island. Everything is analytic so physics and placement can ask height(x, z).
 import { THREE } from "../engine/engine.js";
+import { voxTerrain, voxSea } from "../engine/voxel.js";
 
 const fract = (v) => v - Math.floor(v);
 const hash = (x, z) => fract(Math.sin(x * 127.1 + z * 311.7) * 43758.5453);
@@ -93,32 +94,32 @@ function colorAt(x, z, h, c) {
 }
 
 export function buildTerrain(W) {
-  const X0 = -440, X1 = 440, Z0 = -340, Z1 = 330, S = 3;
+  const X0 = -440, X1 = 440, Z0 = -340, Z1 = 330, S = 2, VS = 1;
   const nx = Math.round((X1 - X0) / S), nz = Math.round((Z1 - Z0) / S);
-  const g = new THREE.PlaneGeometry(X1 - X0, Z1 - Z0, nx, nz);
-  g.rotateX(-Math.PI / 2); g.translate((X0 + X1) / 2, 0, (Z0 + Z1) / 2);
-  // one height grid feeds the mesh, physics and placement
-  const grid = new Float32Array((nx + 1) * (nz + 1));
-  for (let iz = 0; iz <= nz; iz++) for (let ix = 0; ix <= nx; ix++) grid[iz * (nx + 1) + ix] = height(X0 + ix * S, Z0 + iz * S);
-  const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
-  for (let i = 0; i < p.count; i++) {
-    const x = p.getX(i), z = p.getZ(i);
-    const ix = Math.round((x - X0) / S), iz = Math.round((z - Z0) / S), h = grid[iz * (nx + 1) + ix];
-    p.setY(i, h); colorAt(x, z, h, c); c.toArray(col, i * 3);
+  // the analytic heightfield is sampled on a 2 m grid, then drawn as 1 m voxel columns
+  const grid = new Float32Array((nx + 1) * (nz + 1)), cols = new Int32Array((nx + 1) * (nz + 1)), c = new THREE.Color();
+  for (let iz = 0; iz <= nz; iz++) for (let ix = 0; ix <= nx; ix++) {
+    const x = X0 + ix * S, z = Z0 + iz * S, h = height(x, z);
+    grid[iz * (nx + 1) + ix] = h; colorAt(x, z, h, c); cols[iz * (nx + 1) + ix] = c.getHex();
   }
-  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95, metalness: 0.02 }));
-  m.receiveShadow = true; m.castShadow = true; W.scene.add(m);
-  ground = (x, z) => {
+  const smoothH = (x, z) => {
     const fx = Math.max(0, Math.min(nx - 1e-6, (x - X0) / S)), fz = Math.max(0, Math.min(nz - 1e-6, (z - Z0) / S));
     const ix = Math.floor(fx), iz = Math.floor(fz), u = fx - ix, v = fz - iz, r = nx + 1;
     return lerp(lerp(grid[iz * r + ix], grid[iz * r + ix + 1], u), lerp(grid[(iz + 1) * r + ix], grid[(iz + 1) * r + ix + 1], u), v);
   };
-  // the sea
-  const sea = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshStandardMaterial({ color: 0x18201f, roughness: 0.18, metalness: 0.75, emissive: 0x200805, emissiveIntensity: 0.4, transparent: true, opacity: 0.92 }));
-  sea.rotation.x = -Math.PI / 2; sea.position.y = -0.05; sea.receiveShadow = true; W.scene.add(sea);
-  return { mesh: m, sea };
+  const T = voxTerrain(W, {
+    x0: X0, z0: Z0, nx: Math.round((X1 - X0) / VS), nz: Math.round((Z1 - Z0) / VS), vs: VS, minTop: -14,
+    height: smoothH,
+    color: (x, z, h) => {
+      const ix = Math.max(0, Math.min(nx, Math.round((x - X0) / S))), iz = Math.max(0, Math.min(nz, Math.round((z - Z0) / S)));
+      let col = cols[iz * (nx + 1) + ix];
+      if (h <= 0 && z > -180) col = h < 0 ? 0x2a2a24 : 0x8a7a58;
+      return col;
+    },
+  });
+  ground = T.h;
+  const sea = voxSea(W, { vs: 2, n: 72, level: 0, color: 0x161e1e, crest: 0x3a2a24, ground: T.h, amp: 0.7 });
+  return { terrain: T, sea };
 }
 
 // A sky dome of smeared reddish-black cloud. uniforms: uTime, uRed (Phoenix King), uFlare (solar flare), uRain.

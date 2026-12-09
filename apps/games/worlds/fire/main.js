@@ -28,7 +28,7 @@ W.tpDist = 6;
 const { M } = K;
 const lava = lavaMaterial(W);
 buildTerrain(W);
-W.terrain = { h: (x, z) => ground(x, z), deep: -1.1, maxSlope: 1.5 };
+W.terrain = { h: (x, z) => ground(x, z), deep: -0.5, stepUp: 1.05 };
 const sky = buildSky(W);
 const H = buildPlaces(K, lava);
 const G = (x, z) => ground(x, z);
@@ -52,7 +52,7 @@ Rz("thunderbluff", CENTERS.thunderbluff[0], CENTERS.thunderbluff[1], 60, { spawn
 Rz("vitality", CENTERS.vitality[0], CENTERS.vitality[1], 90, { spawn: aim(-232, 104, -252, 116), label: [-262, 30, 122] });
 Rz("pig", CENTERS.pig[0], CENTERS.pig[1], 70, { spawn: aim(178, 118, 192, 132), label: [192, 20, 132] });
 Rz("vault", CENTERS.vault[0], CENTERS.vault[1], 65, { spawn: aim(204, -72, 232, -72), label: [252, 40, -72] });
-Rz("palace", CENTERS.palace[0], CENTERS.palace[1], 80, { spawn: aim(302, 60, 340, 60), label: [332, 50, 60] });
+Rz("palace", CENTERS.palace[0], CENTERS.palace[1], 80, { spawn: aim(282, 60, 340, 60), label: [332, 50, 60] });
 Rz("frostfire", CENTERS.frostfire[0], CENTERS.frostfire[1], 80, { spawn: aim(-160, -224, -160, -258), label: [-160, 20, -258] });
 Rz("springs", CENTERS.springs[0], CENTERS.springs[1], 80, { spawn: aim(108, -214, 150, -258), label: [150, 20, -258] });
 Rz("air", CENTERS.air[0], CENTERS.air[1], 60, { spawn: aim(52, 262, 66, 262), label: [66, 40, 262] });
@@ -155,7 +155,7 @@ function unrestCard() {
 }
 
 // ------------------------------------------------------------------ weather
-const rain = K.emitter({ at: [0, 0, 0], box: [60, 2, 60], count: 700, life: 0.9, vel: [0, -24, 0], spread: 0.6, size: 0.35, color: 0xb8c0c8, opacity: 0.55, grow: 0, off: true });
+const rain = K.emitter({ at: [0, 0, 0], box: [60, 2, 60], count: 700, life: 0.9, vel: [0, -24, 0], spread: 0.6, size: 0.18, color: 0xb8c0c8, opacity: 0.55, grow: 0, off: true, streak: 7 });
 const ash = K.emitter({ at: [0, 0, 0], box: [70, 30, 70], count: 260, life: 9, vel: [0.4, -0.5, 0.2], spread: 0.6, size: 0.22, color: 0xd8b8a0, opacity: 0.7, grow: 0 });
 W.every(() => { const p = W.camera.position; rain.o.at = [p.x, p.y + 18, p.z]; ash.o.at = [p.x, p.y + 6, p.z]; });
 let flare = 0, rainK = 0;
@@ -173,7 +173,7 @@ W.every((dt) => {
   sky.uniforms.uFlare.value = flare; sky.uniforms.uRain.value = rainK;
   W.bloom.strength = 0.6 + flare * 0.5 + (S.king ? 0.3 : 0);
   W.sun.intensity = (1.5 + flare * 1.2) * (1 - rainK * 0.6);
-  W.renderer.toneMappingExposure = 1.05 + flare * 0.25 - rainK * 0.15;
+  W.renderer.toneMappingExposure = 1.2 + flare * 0.25 - rainK * 0.15;
 });
 
 // ------------------------------------------------------------------ the sky: arriving war balloons over Smolder
@@ -329,18 +329,16 @@ W.every((dt, t) => {
   king.root.lookAt(k < 1 ? orbit : ahead); king.root.rotateY(PI);
   king.anim(dt, 1.2);
   kingTrail.o.at = king.root.position.toArray();
-  // the ice melts under him
+  // the ice melts under him: each slab crumbles into voxels and drops into the sea
   H.slabs.forEach((s) => {
     const d = Math.hypot(s.x0 + 4 - king.root.position.x, s.z0 + 4 - king.root.position.z);
-    if (d < 16 && !s.melting && Math.random() < dt * 0.6) { s.melting = true; W.sound.clank(); }
-    if (s.melting && s.col.y1 > -1.0) { s.col.y1 -= dt * 0.8; if (s.col.y1 < 0.2) s.col.on = false; }
+    if (d < 16 && !s.melting && Math.random() < dt * 0.6) {
+      s.melting = true; s.col.on = false; W.sound.clank();
+      W.vox.blast(s.x0 + 4, 0.2, s.z0 + 4, 6.5, { box: [s.x0, -1.4, s.z0, s.x0 + 8, 1.6, s.z0 + 8], debris: 0.12, max: 140, power: 2.5, up: 3, clumps: 2, cell: 3 });
+    }
   });
 });
-// sinking slabs need visible feedback: overlay meshes follow their colliders
-const meltMat = new THREE.MeshStandardMaterial({ color: 0x0e2a34, transparent: true, opacity: 0.85, roughness: 0.1 });
-H.slabs.forEach((s) => { const m = new THREE.Mesh(new THREE.BoxGeometry(7.9, 0.06, 7.9), meltMat); m.position.set(s.x0 + 4, -10, s.z0 + 4); W.scene.add(m); s.m = m; });
 W.every(() => {
-  H.slabs.forEach((s) => { if (s.melting) s.m.position.y = s.col.on ? 1.45 : 0.02; });
   if (W.zone && W.zone.id === "springs" && W.P.pos.y < -1.2 && W.P.rideY === null) {
     const p = W.P.pos, safe = H.slabs.filter((s) => !s.melting).sort((a, b) => Math.hypot(a.x0 + 4 - p.x, a.z0 + 4 - p.z) - Math.hypot(b.x0 + 4 - p.x, b.z0 + 4 - p.z))[0];
     if (safe) { W.place(safe.x0 + 4, 1.4, safe.z0 + 4, W.P.yaw); W.toast("You haul yourself out of the freezing water. (DM: CON save, DC 13.)", 4500); }

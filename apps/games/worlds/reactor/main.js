@@ -79,9 +79,9 @@ function foeCard(F, fig, it, more = {}) {
 }
 function down(fig, it, isDown) {
   it.done = isDown; fig.dead = isDown;
-  if (fig.core) {
-    fig._lens ||= fig.lens.material;
-    fig.root.position.y += isDown ? -1.15 : 1.15; fig.lens.material = isDown ? M.black : fig._lens;
+  if (fig.core || fig.machine) {
+    if (isDown && W.vox) W.vox.shatterObject(fig.root, { power: 4, up: 5, clumps: fig.machine ? 6 : 2, clumpCell: 0.8, life: 10 });
+    else fig.root.visible = !isDown;
   } else { fig.root.rotation.x = isDown ? -PI / 2 : 0; fig.root.position.y += isDown ? 0.25 : -0.25; }
   if (isDown) { W.sound.zap(); W.toast(`${it.label} is down.`); }
 }
@@ -100,7 +100,7 @@ foe("drone", drone(), 170, -28, 13, WEST, "storage");
 foe("drone", drone(), 180, -28, 17, WEST, "storage");
 
 // the Plow Unit patrols the crossing walkway
-const plowU = foe("plow", plow(), 76, 0.02, -20, NORTH, "walkway", { r: 4 });
+const plowU = foe("plow", plow(), 76, 0.02, -20, NORTH, "walkway", { r: 4 }); plowU.machine = true;
 const plowCol = W.addCollider(0, 0, 0, 0, 0, 0);
 let plowDir = 1;
 W.every((dt) => {
@@ -273,6 +273,7 @@ function wakeWarden() {
 function wardenDown() {
   if (S.wardenDown) return;
   S.wardenDown = true; wd.dead = true; wd.target = 0.12; wd.it.done = true;
+  if (W.vox) setTimeout(() => W.vox.shatterObject(wd.root, { power: 5, up: 7, clumps: 14, clumpCell: 1.1, life: 14 }), 900);
   W.sound.zap(); W.sound.boom(0.5); W.shake = 1.2; W.alarmTarget = 0.3; W.sound.klaxon(false);
   const burst = K.emitter({ at: [H.pool.x, -46, 27], box: [3, 1.5, 3], count: 60, life: 0.9, vel: [0, 3, 0], spread: 6, gravity: 9, size: 0.3, color: 0xffd080, opacity: 1, additive: true, grow: 0 });
   setTimeout(() => (burst.on = false), 2500);
@@ -328,7 +329,7 @@ function detonate(escaped) {
   const camPos = new THREE.Vector3(40, 10, 28);
   const p0 = cam.position.clone(), q0 = cam.quaternion.clone();
   const q1 = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(camPos, look, cam.up));
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshBasicMaterial({ color: 0xbfffe8, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
+  const ball = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xbfffe8, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, fog: false }));
   ball.position.set(C.x, 44, C.z); ball.scale.setScalar(0.01); W.scene.add(ball);
   let fired = false, dark = false;
   if (escaped) W.titleCard("Clear of the reactor", "Hit the deck!");
@@ -343,17 +344,19 @@ function detonate(escaped) {
         H.poolLight.on = false; motes.on = false;
         smoke.forEach((s) => { s.mat.uniforms.uColor.value.set(0x15110e); s.mat.uniforms.uOpacity.value = 0.75; s.mat.uniforms.uSize.value = 18; s.o.vel = [1.5, 7, 0]; s.o.life = 9; });
         fires.forEach((f) => (f.on = true));
+        if (W.vox) { for (let i = 0; i < 260; i++) { const a = Math.random() * 6.28, e = Math.random() * 1.4, s = 18 + Math.random() * 30; W.vox.debris.add(C.x, 44, C.z, 1.2 + Math.random() * 1.6, 0xbfffe0, true, Math.cos(a) * Math.cos(e) * s, Math.sin(e) * s + 6, Math.sin(a) * Math.cos(e) * s, 2 + Math.random() * 2); }
+          W.vox.blast(C.x, 40, C.z, 30, { clumps: 24, cell: 3, power: 24, up: 20, debris: 0.05, max: 900 }); for (const [x, y, z] of H.stackTops) W.vox.blast(x, y - 16, z, 10, { clumps: 3, cell: 3, power: 16, up: 14, debris: 0.08, max: 200 }); }
       }
       if (fired) {
         const b = Math.min(1, (t - 1.8) / 2.2);
         ball.scale.setScalar(4 + b * 95); ball.material.opacity = Math.max(0, 1 - b * 1.05);
-        W.renderer.toneMappingExposure = 1.05 + Math.max(0, 1.6 - (t - 1.8) * 1.2);
+        W.renderer.toneMappingExposure = 1.2 + Math.max(0, 1.6 - (t - 1.8) * 1.2);
       }
       if (t > 4.2 && !dark) {
         dark = true; cityDark();
       }
       if (t > 9) {
-        W.cinematic = null; W.scene.remove(ball); W.renderer.toneMappingExposure = 1.0;
+        W.cinematic = null; W.scene.remove(ball); W.renderer.toneMappingExposure = 1.1;
         W.P.yaw = EAST; W.P.pitch = 0.12;
         W.startBlend(null, null);
         W.zones.forEach((z) => { if (!z.indoor) z.kicker = "After the blast"; });

@@ -29,8 +29,8 @@ export function buildPlaces(K) {
     const x = 34 + r() * 70, w = 8 + r() * 12, north = i % 2, z = north ? -220 + r() * 140 : 82 + r() * 130;
     B.box(x, 0, z, x + w, 14 + r() * 40, z + 8 + r() * 12, M.tower);
   }
-  B.box(-500, -152, -500, 600, -150, 500, M.gravel, { solid: false, tag: "far" });
-  for (let i = 0; i < 240; i++) {
+  B.box(-500, -152, -500, 600, -150, 500, M.gravel, { solid: false, tag: "far", smooth: true });
+  for (let i = 0; i < 150; i++) {
     const x = -380 + r() * 820, z = -380 + r() * 760, w = 8 + r() * 22, d = 8 + r() * 22, h = 10 + r() * 45;
     if (x > 50 && x < 230 && z > -60 && z < 80 && h > 30) continue;
     B.box(x, -150, z, x + w, -150 + h, z + d, M.under, { solid: false, tag: "far" });
@@ -58,7 +58,7 @@ export function buildPlaces(K) {
   B.box(-54, 0, 1.7, -10, 1.1, 9.4, M.concrete);
   B.box(-54, 1.1, 1.7, -10, 1.13, 2.2, M.hazard, { solid: false });
   B.box(-10, 0, 1.7, -8, 1.1, 3.5, M.concrete); B.box(-10, 0, 8.5, -8, 1.1, 9.4, M.concrete);
-  for (let i = 0; i < 4; i++) B.box(-10 + i * 0.5, 0, 3.5, -9.5 + i * 0.5, 1.1 - (i + 1) * 0.275 + 0.02, 8.5, M.concrete);
+  for (let i = 0; i < 4; i++) B.box(-10 + i * 0.5, 0, 3.5, -9.5 + i * 0.5, 1.1 - (i + 1) * 0.275 + 0.02, 8.5, M.concrete, { vs: 0.25 });
   B.box(-54, 0, 9.4, -8, 5.2, 9.8, M.metal);
   B.box(-54.4, 0, 1.7, -54, 5.2, 9.8, M.metal);
   for (let x = -50; x < -12; x += 6) { B.box(x, 1.1, 9.25, x + 3.2, 3.6, 9.4, M.grate, { solid: false }); B.box(x - 0.1, 1.1, 9.2, x, 3.7, 9.4, M.steel, { solid: false }); B.box(x + 3.2, 1.1, 9.2, x + 3.3, 3.7, 9.4, M.steel, { solid: false }); }
@@ -67,10 +67,11 @@ export function buildPlaces(K) {
   for (let x = -48; x < -10; x += 9) K.lamp(x, 5.1, 6, 0xffd9a0, 22, 12);
   for (let x = -46; x < -10; x += 12) { B.box(x, 1.1, 8.6, x + 2.4, 1.55, 9.2, M.wood, { solid: true }); }
 
-  // the stolen train (moved during the arrival cinematic)
+  // the stolen train (moved during the arrival cinematic), built as a voxel object
   const train = new THREE.Group(); W.scene.add(train); H.train = train;
-  const tb = (x0, y0, z0, x1, y1, z1, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = m.receiveShadow = true; train.add(m); };
-  const winM = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffc890, emissiveIntensity: 0.35 });
+  const trainParts = [];
+  const tb = (x0, y0, z0, x1, y1, z1, mat) => trainParts.push({ box: [x0, y0, z0, x1, y1, z1], mat });
+  const winM = W.mat({ color: 0x111111, emissive: 0xffc890, ei: 0.7 });
   for (let i = 0; i < 3; i++) {
     const x0 = -49.2 + i * 12.4, x1 = x0 + 12;
     tb(x0, 0.35, -1.5, x1, 1.0, 1.5, M.black);
@@ -83,6 +84,7 @@ export function buildPlaces(K) {
     W.addCollider(x0, 0, -1.5, x1, 4.2, 1.5);
   }
   tb(-12.4, 2.4, -1, -12.15, 3.4, 1, winM);
+  train.add(W.vox ? W.vox.compose(trainParts, { vs: 0.25 }) : new THREE.Group());
   H.trainLight = W.light(-11, 2.5, 0, 0xfff0d0, 0, 18);
 
   // ============================================================ Northgate Station
@@ -103,7 +105,7 @@ export function buildPlaces(K) {
   for (const [x, z] of [[-3, 6], [-3, 15], [7, 6], [7, 13]]) K.lamp(x, 5.95, z, 0xe8f4ff, 26, 12, M.white);
   // the unfinished upper level
   B.box(4, 3.2, 16, 17.6, 3.5, 23.6, M.wood);
-  for (let i = 0; i < 14; i++) B.box(-3 + i * 0.5, 0.02, 21, 4, 0.02 + (i + 1) * 0.248, 23.6, M.wood);
+  for (let i = 0; i < 14; i++) B.box(-3 + i * 0.5, 0.02, 21, 4, 0.02 + (i + 1) * 0.248, 23.6, M.wood, { vs: 0.25 });
   K.rail("x", 16.05, 4, 17.6, 3.5); K.rail("z", 4.05, 16, 21, 3.5);
   for (const [x, z] of [[4.2, 16.2], [10, 16.2], [17.2, 16.2]]) B.box(x - 0.15, 0.02, z - 0.15, x + 0.15, 3.2, z + 0.15, M.steel);
   for (let x = 6; x < 17; x += 3) { B.box(x, 3.5, 22.6, x + 0.08, 5.9, 22.68, M.steel, { solid: false }); B.box(x, 5, 17, x + 0.08, 5.08, 23, M.steel, { solid: false }); }
@@ -240,25 +242,29 @@ export function buildPlaces(K) {
   B.box(129.6, -14, -5, 130, -0.4, 0, M.dark); B.box(129.6, 3.4, -5, 130, 6, 0, M.dark); B.box(129.6, -17, -5, 130, -14, 0, M.dark);
   H.shaftGateTop = W.addCollider(129.5, 0.02, -5, 129.9, 3, 0);
   H.shaftGateBot = W.addCollider(129.5, -20, -5, 129.9, -17, 0);
-  // the elevator car
+  // the elevator car, as a voxel object
   const car = new THREE.Group(); W.scene.add(car); H.car = car;
-  const cb = (x0, y0, z0, x1, y1, z1, mat) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.castShadow = m.receiveShadow = true; car.add(m); return m; };
+  const carParts = [];
+  const cb = (x0, y0, z0, x1, y1, z1, mat) => carParts.push({ box: [x0, y0, z0, x1, y1, z1], mat });
   cb(130.2, -0.2, -4.8, 134.8, 0, -0.2, M.grate);
   cb(134.6, 0, -4.8, 134.8, 3.2, -0.2, M.metal); cb(130.2, 0, -4.8, 134.8, 3.2, -4.6, M.metal); cb(130.2, 0, -0.4, 134.8, 3.2, -0.2, M.metal);
   cb(130.2, 3.2, -4.8, 134.8, 3.35, -0.2, M.dark);
   cb(130.4, 3.1, -4.4, 134.4, 3.18, -0.6, M.purple);
   for (const z of [-4.55, -0.45]) cb(131, 0.2, z - 0.02, 134, 0.3, z + 0.02, M.purple);
-  const valve = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.06, 6, 16), M.rust); valve.position.set(134.5, 1.4, -2.5); valve.rotation.y = PI / 2; car.add(valve); H.valve = valve;
-  H.carBlink = cb(134.55, 2.4, -3.4, 134.58, 2.6, -1.6, M.red);
+  car.add(W.vox.compose(carParts, { vs: 0.25 }));
+  const tor = new THREE.TorusGeometry(0.4, 0.07, 6, 16).toNonIndexed();
+  const valve = W.vox.compose([{ geo: tor, mat: M.rust }], { vs: 0.1 }); valve.position.set(134.5, 1.4, -2.5); valve.rotation.y = PI / 2; car.add(valve); H.valve = valve;
+  H.carBlink = W.vox.compose([{ box: [134.55, 2.4, -3.4, 134.6, 2.6, -1.6], mat: M.red }], { vs: 0.1 }); car.add(H.carBlink);
   H.carFloor = W.addCollider(130.2, -0.2, -4.8, 134.8, 0.02, -0.2);
-  H.carLight = W.light(132.5, 2.6, -2.5, 0xb060ff, 26, 8); H.carLight.obj = car.children[5];
+  const carLamp = new THREE.Object3D(); carLamp.position.set(132.5, 2.6, -2.5); car.add(carLamp);
+  H.carLight = W.light(132.5, 2.6, -2.5, 0xb060ff, 26, 8); H.carLight.obj = carLamp;
 
   // ============================================================ Utility Access (floor y = -28)
   K.room(118, -28, -8, 160, -14, 30, { floor: M.concrete, wall: M.brick, ceil: M.dark, open: { e: [[12, 16, 3.4]] }, ceilHole: [129.6, -5.4, 135.4, 0.4] });
   B.box(122, -28, -7.6, 138, -20, 4, M.metal);
   for (let i = 0; i < 31; i++) {
     const x = 138 + i * 0.5;
-    B.box(x, -28, 0.6, x + 0.5, -20 - (i + 1) * 0.25, 3.6, M.metal);
+    B.box(x, -28, 0.6, x + 0.5, -20 - (i + 1) * 0.25, 3.6, M.metal, { vs: 0.25 });
     B.box(x, -20 - (i + 1) * 0.25, 0.6, x + 0.06, -20 - (i + 1) * 0.25 + 0.02, 3.6, M.red, { solid: false });
   }
   for (let i = 0; i < 31; i += 6) W.light(138.25 + i * 0.5, -20 - i * 0.25 + 1.4, 2.1, 0xff3020, 20, 8);
@@ -294,7 +300,9 @@ export function buildPlaces(K) {
   for (const z of [7, 21]) {
     B.cyl(197.6, -19, z, 4.4, 0.4, M.dark, { axis: "x", seg: 24, open: true });
     const fan = new THREE.Group(); fan.position.set(197.3, -19, z); W.scene.add(fan);
-    for (let i = 0; i < 5; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.15, 3.9, 1.1), M.steel); b.position.y = 1.95; const p = new THREE.Group(); p.rotation.x = (i * 2 * PI) / 5; b.rotation.y = 0.35; p.add(b); fan.add(p); }
+    const blades = [];
+    for (let i = 0; i < 5; i++) { const g = new THREE.BoxGeometry(0.2, 3.9, 1.1).toNonIndexed(); g.translate(0, 1.95, 0); g.rotateY(0.35); g.rotateX((i * 2 * PI) / 5); blades.push({ geo: g, mat: M.steel }); }
+    fan.add(W.vox.compose(blades, { vs: 0.2 }));
     H.fans.push(fan);
   }
   B.box(188, -28, 10, 191, -27.85, 13, M.hazard, { solid: false });

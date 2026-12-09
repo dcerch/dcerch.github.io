@@ -1,6 +1,7 @@
 // Shared materials, textures and helpers for Oneshot Worlds: rooms, walls, railings, signs, doors, lamps and particles.
 import { THREE } from "./engine.js";
 import { PAINT, canvas, tex, windows, label, softDot, rng } from "./tex.js";
+import { voxEmitter } from "./voxel.js";
 
 export function makeKit(W) {
   const B = W.B;
@@ -37,7 +38,7 @@ export function makeKit(W) {
     trainStripe: W.mat({ color: 0x1f6f5a, metal: 0.3, rough: 0.5 }),
   };
   const city = windows(4, 0.45);
-  M.tower = W.mat({ map: city.map, emissive: 0xffffff, emissiveMap: city.emissive, ei: 1.25, s: 8 });
+  M.tower = W.mat({ map: city.map, emissive: 0xffffff, emissiveMap: city.emissive, ei: 1.25, s: 8 }); M.tower.userData.vs = 2;
   const under = windows(9, 0.32);
   M.under = W.mat({ map: under.map, emissive: 0xffd8a8, emissiveMap: under.emissive, ei: 4.5, s: 6, noShadow: true });
 
@@ -78,13 +79,13 @@ export function makeKit(W) {
   K.rail = (axis, f, from, to, y, o = {}) => { // visual railing + invisible collider
     const h = o.h ?? 1.1, mat = o.mat || M.steel;
     if (axis === "x") {
-      B.box(from, y + h - 0.08, f - 0.05, to, y + h, f + 0.05, mat, { solid: false });
-      B.box(from, y + h * 0.5 - 0.04, f - 0.03, to, y + h * 0.5 + 0.02, f + 0.03, mat, { solid: false });
+      B.box(from, y + h - 0.08, f - 0.05, to, y + h, f + 0.05, mat, { solid: false, vs: 0.25 });
+      B.box(from, y + h * 0.5 - 0.04, f - 0.03, to, y + h * 0.5 + 0.02, f + 0.03, mat, { solid: false, vs: 0.25 });
       for (let x = from; x <= to + 1e-3; x += 2) B.box(x - 0.04, y, f - 0.04, x + 0.04, y + h, f + 0.04, mat, { solid: false });
       W.addCollider(from, y, f - 0.08, to, y + 1.3, f + 0.08);
     } else {
-      B.box(f - 0.05, y + h - 0.08, from, f + 0.05, y + h, to, mat, { solid: false });
-      B.box(f - 0.03, y + h * 0.5 - 0.04, from, f + 0.03, y + h * 0.5 + 0.02, to, mat, { solid: false });
+      B.box(f - 0.05, y + h - 0.08, from, f + 0.05, y + h, to, mat, { solid: false, vs: 0.25 });
+      B.box(f - 0.03, y + h * 0.5 - 0.04, from, f + 0.03, y + h * 0.5 + 0.02, to, mat, { solid: false, vs: 0.25 });
       for (let z = from; z <= to + 1e-3; z += 2) B.box(f - 0.04, y, z - 0.04, f + 0.04, y + h, z + 0.04, mat, { solid: false });
       W.addCollider(f - 0.08, y, from, f + 0.08, y + 1.3, to);
     }
@@ -99,9 +100,10 @@ export function makeKit(W) {
   };
   // Sliding door with its own collider. dir: [dx,dy,dz] slide direction (unit), dist in meters.
   K.door = (x0, y0, z0, x1, y1, z1, mat, dir = [0, 1, 0], o = {}) => {
-    const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
-    const m = new THREE.Mesh(g, mat); m.castShadow = m.receiveShadow = true;
-    const c = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); m.position.copy(c);
+    const c = new THREE.Vector3((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    let m;
+    if (W.vox) m = W.vox.compose([{ box: [x0, y0, z0, x1, y1, z1], mat }], { vs: o.vs ?? 0.25, center: c });
+    else { m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat); m.castShadow = m.receiveShadow = true; m.position.copy(c); }
     W.scene.add(m);
     const col = W.addCollider(x0, y0, z0, x1, y1, z1);
     const dist = o.dist ?? (Math.abs(dir[0]) * (x1 - x0) + Math.abs(dir[1]) * (y1 - y0) + Math.abs(dir[2]) * (z1 - z0)) * 0.96;
@@ -124,6 +126,7 @@ export function makeKit(W) {
   // ------------------------------------------------------------ particles
   const dot = softDot(64);
   K.emitter = (o) => {
+    if (W.vox && !o.soft) return voxEmitter(W, o);
     const n = o.count || 60, pos = new Float32Array(n * 3), age = new Float32Array(n), vel = new Float32Array(n * 3);
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));

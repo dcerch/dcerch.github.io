@@ -170,3 +170,48 @@ body.ow-fire .ow-intro-card { width: min(720px, 100%); max-height: 92vh; overflo
 .ow-pick small { color: var(--ow-mute); font-size: 11px; }
 @media (max-width: 640px) { .ow-pick { grid-template-columns: repeat(2, 1fr); } }
 body:has(.ow-intro:not(.gone)) .ow-hud, body:has(.ow-intro:not(.gone)) .ow-labels { display: none; }
+.ow-loadbar { position: relative; height: 26px; margin-top: 14px; border: 1px solid var(--ow-line); border-radius: 8px; overflow: hidden; background: rgba(255, 255, 255, 0.04); }
+.ow-loadbar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ow-acc); opacity: 0.35; transition: width 0.2s; }
+.ow-loadbar span { position: relative; display: block; padding: 4px 10px; font-size: 12px; color: var(--ow-fg); }
+body.ow-loading .ow-go button, body.ow-loading .ow-pick button { opacity: 0.35; pointer-events: none; }
+
+/* Lantern Row: neon pink */
+body.ow-lantern { --ow-acc: #ff5ab8; --ow-line: rgba(255, 90, 184, 0.2); }
+body.ow-lantern .ow-intro h1 { background: linear-gradient(180deg, #fff, #ff8ad0); -webkit-background-clip: text; background-clip: text; }
+body.ow-lantern .ow-read { background: rgba(255, 90, 184, 0.07); }
+body.ow-lantern .ow-journal nav button.on { background: rgba(255, 90, 184, 0.16); }
+body.ow-lantern .ow-pick { grid-template-columns: repeat(4, 1fr); }
+body.ow-lantern .ow-pick button:hover { background: rgba(255, 90, 184, 0.1); }
+
+/* Pitch Black: candle amber on black, plus the light / stress / health HUD */
+body.ow-pitch { --ow-acc: #e8b060; --ow-line: rgba(232, 176, 96, 0.18); }
+body.ow-pitch .ow-intro h1 { background: linear-gradient(180deg, #fff, #c8a070); -webkit-background-clip: text; background-clip: text; font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.02em; }
+body.ow-pitch .ow-read { background: rgba(232, 176, 96, 0.06); font-family: Georgia, serif; }
+body.ow-pitch .ow-journal nav button.on { background: rgba(232, 176, 96, 0.14); }
+body.ow-pitch .ow-pick { grid-template-columns: repeat(3, 1fr); }
+body.ow-pitch .ow-pick button:hover { background: rgba(232, 176, 96, 0.1); }
+.pb-hud { position: fixed; left: 14px; bottom: 14px; display: none; gap: 14px; align-items: flex-end; padding: 8px 14px; border-radius: 12px; background: rgba(6, 6, 8, 0.72); border: 1px solid var(--ow-line); z-index: 6; font: 600 11px/1.2 var(--ow-font); color: #d8d0c0; backdrop-filter: blur(6px); }
+.pb-hud.on { display: flex; }
+.pb-m { width: 150px; }
+.pb-m small { display: flex; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.1em; color: #a89a80; margin-bottom: 4px; }
+.pb-m em { font-style: normal; color: #f0e0c0; letter-spacing: 0; text-transform: none; }
+.pb-m i { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.pb-m b { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #a85a1a, #ffd080); transition: width 0.3s; }
+.pb-m.st b { background: linear-gradient(90deg, #5a2a8a, #e05aff); }
+.pb-m.hp b { background: linear-gradient(90deg, #6a0a0a, #e83a3a); }
+.pb-sup { display: flex; gap: 10px; align-items: center; font-size: 13px; }
+.pb-sup button { font: inherit; font-size: 11px; color: #f0e0c0; background: rgba(232, 176, 96, 0.12); border: 1px solid var(--ow-line); border-radius: 8px; padding: 5px 8px; cursor: pointer; }
+body.pb-dark .ow-canvas { filter: saturate(0.6) contrast(1.1); }
+@media (max-width: 720px) { .pb-hud { gap: 8px; left: 8px; bottom: 120px; } .pb-m { width: 84px; } .pb-sup button { display: none; } }
+
+/* Oblivion's Sanctuary: ghost blue */
+body.ow-haunt { --ow-acc: #9ad8ff; --ow-line: rgba(154, 216, 255, 0.2); }
+body.ow-haunt .ow-intro h1 { background: linear-gradient(180deg, #fff, #9ad8ff); -webkit-background-clip: text; background-clip: text; font-family: Georgia, "Times New Roman", serif; }
+body.ow-haunt .ow-read { background: rgba(154, 216, 255, 0.07); }
+body.ow-haunt .ow-journal nav button.on { background: rgba(154, 216, 255, 0.16); }
+
+/* Playground Rules: staff pink */
+body.ow-play { --ow-acc: #f06a9a; --ow-line: rgba(240, 106, 154, 0.2); }
+body.ow-play .ow-intro h1 { background: linear-gradient(180deg, #fff, #f8a8c8); -webkit-background-clip: text; background-clip: text; }
+body.ow-play .ow-read { background: rgba(240, 106, 154, 0.07); }
+body.ow-play .ow-journal nav button.on { background: rgba(240, 106, 154, 0.16); }
